@@ -1,62 +1,63 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="824" viewBox="0 0 600 824" lang="zh-CN">
-<title>软件安全要保护什么？</title><desc>系统一直可用，却公开了全班成绩。哪项属性受损？</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1432" height="714" viewBox="0 0 1432 714" xml:lang="zh-CN">
+<title>软件安全概述</title><desc>软件安全要保护什么？ 系统一直可用，却公开了全班成绩。哪项属性受损？</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
 <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
-<rect width="600" height="824" fill="#f6f8fb"/>
-<rect x="0" y="0" width="600" height="110" rx="0" fill="#142e43"/>
-<rect x="26" y="22" width="8" height="18" rx="3" fill="#f5ba62"/>
-<text x="46" y="39" text-anchor="start" font-size="20" font-weight="600" fill="#cde2eb">第 01 章    /    软件安全概述</text>
-<text x="25" y="86" text-anchor="start" font-size="33" font-weight="700" fill="#ffffff">软件安全要保护什么？</text>
-<path d="M511 36 L540 21 L570 36" stroke="#95bac7" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="511" cy="36" r="6" fill="#9cdace"/>
-<circle cx="540" cy="21" r="6" fill="#f5ba62"/>
-<circle cx="570" cy="36" r="6" fill="#9cdace"/>
-<path d="M40 110 V658" stroke="#00685e" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M40 154 H73" stroke="#00685e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="40" cy="154" r="10" fill="#00685e"/>
-<circle cx="40" cy="154" r="4" fill="#ffffff"/>
-<rect x="72" y="126" width="506" height="114" rx="12" fill="#ffffff"/>
-<rect x="72" y="126" width="7" height="114" rx="3" fill="#00685e"/>
-<text x="94" y="159" text-anchor="start" font-size="26" font-weight="700" fill="#00685e">修补窗口</text>
-<path d="M105 174 v44 q0 4 5 4 h14 M105 188 h19" stroke="#cad9e3" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="138" y="196" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">发现、公开、发补丁、安装是四个时点</text>
-<text x="138" y="230" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">厂商已有补丁，用户仍可能没装</text>
-<path d="M40 280 H73" stroke="#00685e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="40" cy="280" r="10" fill="#00685e"/>
-<circle cx="40" cy="280" r="4" fill="#ffffff"/>
-<rect x="72" y="252" width="506" height="114" rx="12" fill="#ffffff"/>
-<rect x="72" y="252" width="7" height="114" rx="3" fill="#00685e"/>
-<text x="94" y="285" text-anchor="start" font-size="26" font-weight="700" fill="#00685e">三类威胁</text>
-<path d="M105 300 v44 q0 4 5 4 h14 M105 314 h19" stroke="#cad9e3" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="138" y="322" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">漏洞看弱点，恶意代码看有害行为</text>
-<text x="138" y="356" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">侵权看权利边界，三类威胁可并存</text>
-<path d="M40 406 H73" stroke="#00685e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="40" cy="406" r="10" fill="#00685e"/>
-<circle cx="40" cy="406" r="4" fill="#ffffff"/>
-<rect x="72" y="378" width="506" height="114" rx="12" fill="#ffffff"/>
-<rect x="72" y="378" width="7" height="114" rx="3" fill="#00685e"/>
-<text x="94" y="411" text-anchor="start" font-size="26" font-weight="700" fill="#00685e">六项属性</text>
-<path d="M105 426 v44 q0 4 5 4 h14 M105 440 h19" stroke="#cad9e3" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="138" y="448" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">数据与服务：保密、完整、可用</text>
-<text x="138" y="482" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">操作与责任：认证、授权、审计</text>
-<path d="M40 532 H73" stroke="#00685e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="40" cy="532" r="10" fill="#00685e"/>
-<circle cx="40" cy="532" r="4" fill="#ffffff"/>
-<rect x="72" y="504" width="506" height="114" rx="12" fill="#ffffff"/>
-<rect x="72" y="504" width="7" height="114" rx="3" fill="#00685e"/>
-<text x="94" y="537" text-anchor="start" font-size="26" font-weight="700" fill="#00685e">质量与可信</text>
-<path d="M105 552 v44 q0 4 5 4 h14 M105 566 h19" stroke="#cad9e3" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="138" y="574" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">质量看是否符合要求，可靠性看失效概率</text>
-<text x="138" y="608" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">运行稳定也可能泄露信息</text>
-<path d="M40 658 H73" stroke="#00685e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="40" cy="658" r="10" fill="#00685e"/>
-<circle cx="40" cy="658" r="4" fill="#ffffff"/>
-<rect x="72" y="630" width="506" height="114" rx="12" fill="#ffffff"/>
-<rect x="72" y="630" width="7" height="114" rx="3" fill="#00685e"/>
-<text x="94" y="663" text-anchor="start" font-size="26" font-weight="700" fill="#00685e">生命周期</text>
-<path d="M105 678 v44 q0 4 5 4 h14 M105 692 h19" stroke="#cad9e3" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="138" y="700" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">开发中预防缺陷，交付后修正问题</text>
-<text x="138" y="734" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">开发、检测、版权保护共同参与</text>
-<rect x="0" y="760" width="600" height="64" rx="0" fill="#daefe8"/>
-<text x="300" y="801" text-anchor="middle" font-size="23" font-weight="650" fill="#00685e">系统一直可用，却公开了全班成绩。哪项属性受损？</text>
+<path d="M616 327 C554 327 592 127 520 127" stroke="#3176db" stroke-width="7" stroke-linecap="round" fill="none"/>
+<path d="M368 127 C340 127 345 116 322 116" stroke="#3176db" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+<text x="314" y="72" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">发现与公开</text>
+<text x="314" y="106" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">补丁发布与用户安装</text>
+<path d="M322 116 h-234" stroke="#3176db" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<path d="M368 127 C340 127 345 212 322 212" stroke="#3176db" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+<text x="314" y="168" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">厂商已有补丁</text>
+<text x="314" y="202" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">用户仍可能没装</text>
+<path d="M322 212 h-186" stroke="#3176db" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<rect x="368" y="96" width="152" height="62" rx="16" fill="#e2eeff"/>
+<text x="444" y="136.0" text-anchor="middle" font-size="25" font-weight="700" fill="#194f9e">修补窗口</text>
+<path d="M616 357 C554 357 592 357 520 357" stroke="#009883" stroke-width="7" stroke-linecap="round" fill="none"/>
+<path d="M368 357 C340 357 345 346 322 346" stroke="#009883" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+<text x="314" y="302" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">漏洞看弱点</text>
+<text x="314" y="336" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">恶意代码看有害行为</text>
+<path d="M322 346 h-234" stroke="#009883" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<path d="M368 357 C340 357 345 442 322 442" stroke="#009883" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+<text x="314" y="398" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">侵权看权利边界</text>
+<text x="314" y="432" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">三类威胁可并存</text>
+<path d="M322 442 h-186" stroke="#009883" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<rect x="368" y="326" width="152" height="62" rx="16" fill="#d8f5ed"/>
+<text x="444" y="366.0" text-anchor="middle" font-size="25" font-weight="700" fill="#006859">三类威胁</text>
+<path d="M616 387 C554 387 592 587 520 587" stroke="#e6851b" stroke-width="7" stroke-linecap="round" fill="none"/>
+<path d="M368 587 C340 587 345 576 322 576" stroke="#e6851b" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+<text x="314" y="532" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">数据与服务：</text>
+<text x="314" y="566" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">保密、完整、可用</text>
+<path d="M322 576 h-210" stroke="#e6851b" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<path d="M368 587 C340 587 345 672 322 672" stroke="#e6851b" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+<text x="314" y="628" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">操作与责任：</text>
+<text x="314" y="662" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">认证、授权、审计</text>
+<path d="M322 672 h-210" stroke="#e6851b" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<rect x="368" y="556" width="152" height="62" rx="16" fill="#fff0d7"/>
+<text x="444" y="596.0" text-anchor="middle" font-size="25" font-weight="700" fill="#944800">六项属性</text>
+<path d="M816 339 C878 339 840 221 912 221" stroke="#8855ce" stroke-width="7" stroke-linecap="round" fill="none"/>
+<path d="M1064 221 C1092 221 1087 210 1110 210" stroke="#8855ce" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+<text x="1118" y="166" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">质量看是否符合要求</text>
+<text x="1118" y="200" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">可靠性看失效概率</text>
+<path d="M1110 210 h234" stroke="#8855ce" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<path d="M1064 221 C1092 221 1087 306 1110 306" stroke="#8855ce" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+<text x="1118" y="296" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">运行稳定也可能泄露信息</text>
+<path d="M1110 306 h282" stroke="#8855ce" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<rect x="912" y="190" width="152" height="62" rx="16" fill="#efe6ff"/>
+<text x="988" y="230.0" text-anchor="middle" font-size="25" font-weight="700" fill="#6434a0">质量与可信</text>
+<path d="M816 375 C878 375 840 493 912 493" stroke="#dc5269" stroke-width="7" stroke-linecap="round" fill="none"/>
+<path d="M1064 493 C1092 493 1087 482 1110 482" stroke="#dc5269" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+<text x="1118" y="438" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">开发中预防缺陷</text>
+<text x="1118" y="472" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">交付后修正问题</text>
+<path d="M1110 482 h186" stroke="#dc5269" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<path d="M1064 493 C1092 493 1087 578 1110 578" stroke="#dc5269" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+<text x="1118" y="534" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">开发、检测与版权保护</text>
+<text x="1118" y="568" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">共同保障软件安全</text>
+<path d="M1110 578 h258" stroke="#dc5269" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<rect x="912" y="462" width="152" height="62" rx="16" fill="#ffe6ed"/>
+<text x="988" y="502.0" text-anchor="middle" font-size="25" font-weight="700" fill="#a12c4b">生命周期</text>
+<rect x="599" y="304" width="234" height="106" rx="23" fill="#172e50"/>
+<text x="716" y="338" text-anchor="middle" font-size="19" font-weight="600" fill="#b9daf9">第 01 章</text>
+<text x="716" y="384.0" text-anchor="middle" font-size="31" font-weight="700" fill="#ffffff">软件安全概述</text>
 </g>
 </svg>

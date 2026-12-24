@@ -59,50 +59,148 @@ class Sheet:
                 '\n'.join(self.svg) + '\n</g>\n</svg>\n')
 
 
+# 横向导图的第一层用颜色区分，第二层用同色曲线和下划线延伸。
+# 每组依次为主枝、浅底和前景色。相邻位置避免使用相似的颜色。
+BRANCHES = [
+    ('#3176db', '#e2eeff', '#194f9e'),
+    ('#009883', '#d8f5ed', '#006859'),
+    ('#e6851b', '#fff0d7', '#944800'),
+    ('#8855ce', '#efe6ff', '#6434a0'),
+    ('#dc5269', '#ffe6ed', '#a12c4b'),
+    ('#2394b7', '#dcf4fa', '#126180'),
+]
+
+
+def units(text):
+    """以全角字为单位估算宽度，给 SVG 阅读器替换中文字体留出余量。"""
+    return sum(1 if ord(ch)>127 else .32 if ch in ' .il/' else .73 for ch in text)
+
+
+def leaf_lines(text):
+    if '\n' in text:
+        return text.splitlines()
+    if units(text) <= 12:
+        return [text]
+    # 优先从分句之间换行，避免切开专业名词和英文缩写。
+    cuts = [i for i, ch in enumerate(text) if ch in '，：' and i>0]
+    if cuts:
+        k = min(cuts, key=lambda i:max(units(text[:i]), units(text[i+1:])))
+        if max(units(text[:k]), units(text[k+1:])) <= 13:
+            return [text[:k] + ('：' if text[k]=='：' else ''), text[k+1:]]
+    return [text]
+
+
+class MindMap:
+    """以中心为原点，按左右方向镜像连线，中文字始终从左向右阅读。"""
+    def __init__(self, title, desc, height, width):
+        self.parts = []
+        self.title = title
+        self.desc = desc
+        self.w, self.h = width, height
+        self.cx, self.cy = width//2, height//2
+
+    def text(self, x, y, value, size, color=INK, weight=500, align='middle'):
+        self.parts.append(f'<text x="{x}" y="{y}" text-anchor="{align}" '
+                          f'font-size="{size}" font-weight="{weight}" fill="{color}">{escape(value)}</text>')
+
+    def rect(self, x, y, width, height, radius, fill):
+        self.parts.append(f'<rect x="{x}" y="{y}" width="{width}" height="{height}" '
+                          f'rx="{radius}" fill="{fill}"/>')
+
+    def line(self, path, color, width):
+        self.parts.append(f'<path d="{path}" stroke="{color}" stroke-width="{width}" '
+                          'stroke-linecap="round" fill="none"/>')
+
+    def root(self, label, lines):
+        x,y = self.cx,self.cy
+        h = 106 if len(lines)==1 else 152
+        self.rect(x-117,y-h//2,234,h,23,'#172e50')
+        self.text(x,y-h//2+34,label,19,'#b9daf9',600)
+        for j,line in enumerate(lines):
+            self.text(x,y+27+(j-(len(lines)-1)/2)*46,line,
+                      min(31,round(207/units(line),1)),WHITE,700)
+
+    def branch(self, side, y, label, palette, leaves, overview=False):
+        color, pale, dark = palette
+        x, cy = self.cx, self.cy
+        # 从中心主题左右两侧平滑延伸到一级主题。
+        a, b = x+side*100, x+side*(204 if overview else 196)
+        offset = round((y-cy)*.13)
+        self.line(f'M{a} {cy+offset} C{a+side*62} {cy+offset} {b-side*72} {y} {b} {y}',color,7)
+        w = 198 if overview else 152
+        outer = b + side*w
+        junction = outer + side*46
+        gap = 84 if overview else 96
+        for j,leaf in enumerate(leaves):
+            row = y+int((j-(len(leaves)-1)/2)*gap)
+            base = row+37
+            self.line(f'M{outer} {y} C{outer+side*28} {y} {junction-side*23} {base} {junction} {base}',color,2.6)
+            align = 'start' if side==1 else 'end'
+            tx = junction+side*8
+            if overview:
+                number, name, prompt = leaf
+                self.text(tx,row-8,f'第 {number} 章 · {name}',24,dark,650,align)
+                self.text(tx,row+23,prompt,21,INK,500,align)
+                span = 260
+            else:
+                lines = leaf_lines(leaf)
+                longest = max(map(units,lines))
+                available = min(tx, self.w-tx)-26
+                size = min(24,round(available/longest,1))
+                span = min(available+10, round(longest*size)+18)
+                for k,line in enumerate(lines):
+                    self.text(tx,row+27-(len(lines)-1-k)*34,line,size,INK,500,align)
+            self.line(f'M{junction} {base} h{side*span}',color,2.2)
+        h=90 if overview else 62
+        self.rect(min(b,outer),y-h//2,w,h,16,pale)
+        for i,line in enumerate(label):
+            self.text((b+outer)//2, y+9+(i-(len(label)-1)/2)*35,line,25,dark,700)
+
+    def svg(self):
+        return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{self.w}" height="{self.h}" '
+                f'viewBox="0 0 {self.w} {self.h}" xml:lang="zh-CN">\n'
+                f'<title>{escape(self.title)}</title><desc>{escape(self.desc)}</desc>\n'
+                '<rect width="100%" height="100%" fill="#ffffff"/>\n'
+                '<g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">\n'
+                + '\n'.join(self.parts) + '\n</g>\n</svg>\n')
+
+
 def chapter(n):
-    question, hint, branches = MAPS[n]
+    question,hint,branches = MAPS[n]
     topic = (REVIEW/'knowledge'/f'ch{n:02}.md').read_text().splitlines()[0].split('　')[-1]
-    s = Sheet(f'第 {n:02} 章    /    {topic}',question,TEAL if n<=5 else BLUE if n<=8 else PLUM,hint)
-    height = 126
-    s.path(f'M40 110 V{154+(len(branches)-1)*height}',s.color,4)
-    for i,(label,left,right) in enumerate(branches):
-        y=126+i*height
-        s.path(f'M40 {y+28} H73',s.color)
-        s.dot(40,y+28,10,s.color)
-        s.dot(40,y+28,4,WHITE)
-        s.rect(72,y,506,114,WHITE)
-        s.rect(72,y,7,114,s.color,3)
-        s.t(94,y+33,label,26,s.color,700)
-        s.path(f'M105 {y+48} v44 q0 4 5 4 h14 M105 {y+62} h19',PALE)
-        for j,leaf in enumerate((left,right)):
-            s.t(138,y+70+34*j,leaf,23,INK,500,limit=427)
-    return s.finish(130+height*len(branches),hint)
+    split = (len(branches)+1)//2
+    m = MindMap(topic,question+' '+hint, 714 if split==3 else 546, width=1432)
+    # 左侧从上到下，再到右侧。三分支章节让较长的末支独占一侧。
+    for side,group,first in [(-1,branches[:split],0),(1,branches[split:],split)]:
+        for i,(label,one,two) in enumerate(group):
+            step = 230 if len(group)==3 else 272
+            y = m.cy + int(step*(i-(len(group)-1)/2))
+            m.branch(side,y,[label],BRANCHES[first+i],[one,two])
+    root = topic.replace('系统典型', '系统\n典型').splitlines()
+    m.root(f'第 {n:02} 章', root)
+    return m.svg()
+
+
+def overview():
+    m = MindMap(SPECIAL['overview'][1], SPECIAL['overview'][2], 786, width=1510)
+    routes=[
+        (-1,205,['缺陷何时','影响安全？'],[(1,'保护目标','哪项属性受损？'),(2,'缺陷性质','是否有安全后果？'),
+                                  (3,'容量边界','可用空间有多大？'),(8,'编码约束','怎样确保写入合规？')]),
+        (1,205,['学生能查分','为何不能改分？'],[(6,'明确需求','谁能查看哪条记录？'),(7,'权限设计','权限由谁判断？'),
+                                  (8,'落实规则','操作前核对什么？'),(9,'验证效果','行为符合要求吗？')]),
+        (-1,601,['交付以后','还要做什么？'],[(5,'发布与响应','如何安排后续响应？'),(2,'修复与披露','怎样通知用户更新？'),
+                                  (12,'防治与恢复','业务能否恢复？')]),
+        (1,601,['有使用许可','就一定安全吗？'],[(14,'许可边界','哪些行为获得授权？'),(14,'版权保护','保护谁的权益？'),
+                                  (1,'整体安全','还要保护哪些资产？')])]
+    for i,(side,y,label,leaves) in enumerate(routes):
+        m.branch(side,y,label,BRANCHES[i],leaves,overview=True)
+    m.root('全书总览',['软件安全技术'])
+    return m.svg()
 
 
 def canvas(key,sub,palette):
     _,title,hint,_ = SPECIAL[key]
     return Sheet(sub,title,palette,hint)
-
-
-def overview():
-    s=canvas('overview','全书导航    /    按问题选一条线索',TEAL)
-    routes=[
-        ('缺陷何时影响安全？',TEAL,[(1,'保护目标'),(2,'缺陷性质'),(3,'容量边界'),(8,'编码约束')]),
-        ('学生能查分，为什么不能改分？',BLUE,[(6,'需求'),(7,'权限设计'),(8,'规则实现'),(9,'验证')]),
-        ('交付以后还要做什么？',PLUM,[(5,'发布与响应'),(2,'修复与披露'),(12,'防治与恢复')]),
-        ('有使用许可，软件就一定安全吗？',GOLD,[(14,'许可边界'),(14,'版权保护'),(1,'整体安全')])]
-    for i,(title,palette,nodes) in enumerate(routes):
-        y=130+i*154
-        s.t(24,y+26,title,26,INK,700)
-        w=112 if len(nodes)==4 else 160
-        for j,(ch,label) in enumerate(nodes):
-            x=22+j*(w+36)
-            s.rect(x,y+44,w,78,palette[1])
-            s.t(x+w/2,y+73,f'第 {ch} 章',20,palette[0],550,True)
-            s.t(x+w/2,y+107,label,24,palette[0],700,True)
-            if j<len(nodes)-1:
-                s.arrow(x+w+7,y+84,22,0,palette[0])
-    return s.finish(740,'箭头表示复习顺序。试着说明相邻两章有什么联系。')
 
 
 def fault():

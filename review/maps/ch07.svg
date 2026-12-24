@@ -1,71 +1,72 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="950" viewBox="0 0 600 950" lang="zh-CN">
-<title>如何把安全需求变成设计？</title><desc>如果成绩更正需要复核，谁能提出申请，谁能批准？</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1432" height="714" viewBox="0 0 1432 714" xml:lang="zh-CN">
+<title>软件安全设计</title><desc>如何把安全需求变成设计？ 如果成绩更正需要复核，谁能提出申请，谁能批准？</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
 <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
-<rect width="600" height="950" fill="#f6f8fb"/>
-<rect x="0" y="0" width="600" height="110" rx="0" fill="#142e43"/>
-<rect x="26" y="22" width="8" height="18" rx="3" fill="#f5ba62"/>
-<text x="46" y="39" text-anchor="start" font-size="20" font-weight="600" fill="#cde2eb">第 07 章    /    软件安全设计</text>
-<text x="25" y="86" text-anchor="start" font-size="33" font-weight="700" fill="#ffffff">如何把安全需求变成设计？</text>
-<path d="M511 36 L540 21 L570 36" stroke="#95bac7" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="511" cy="36" r="6" fill="#9cdace"/>
-<circle cx="540" cy="21" r="6" fill="#f5ba62"/>
-<circle cx="570" cy="36" r="6" fill="#9cdace"/>
-<path d="M40 110 V784" stroke="#254da1" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M40 154 H73" stroke="#254da1" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="40" cy="154" r="10" fill="#254da1"/>
-<circle cx="40" cy="154" r="4" fill="#ffffff"/>
-<rect x="72" y="126" width="506" height="114" rx="12" fill="#ffffff"/>
-<rect x="72" y="126" width="7" height="114" rx="3" fill="#254da1"/>
-<text x="94" y="159" text-anchor="start" font-size="26" font-weight="700" fill="#254da1">架构职责</text>
-<path d="M105 174 v44 q0 4 5 4 h14 M105 188 h19" stroke="#cad9e3" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="138" y="196" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">逻辑架构看组件，物理架构看部署</text>
-<text x="138" y="230" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">每条安全需求都要有组件负责</text>
-<path d="M40 280 H73" stroke="#254da1" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="40" cy="280" r="10" fill="#254da1"/>
-<circle cx="40" cy="280" r="4" fill="#ffffff"/>
-<rect x="72" y="252" width="506" height="114" rx="12" fill="#ffffff"/>
-<rect x="72" y="252" width="7" height="114" rx="3" fill="#254da1"/>
-<text x="94" y="285" text-anchor="start" font-size="26" font-weight="700" fill="#254da1">默认配置</text>
-<path d="M105 300 v44 q0 4 5 4 h14 M105 314 h19" stroke="#cad9e3" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="138" y="322" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">减少多余的接口、服务与功能</text>
-<text x="138" y="356" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">新账号默认只获必要权限</text>
-<path d="M40 406 H73" stroke="#254da1" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="40" cy="406" r="10" fill="#254da1"/>
-<circle cx="40" cy="406" r="4" fill="#ffffff"/>
-<rect x="72" y="378" width="506" height="114" rx="12" fill="#ffffff"/>
-<rect x="72" y="378" width="7" height="114" rx="3" fill="#254da1"/>
-<text x="94" y="411" text-anchor="start" font-size="26" font-weight="700" fill="#254da1">授权原则</text>
-<path d="M105 426 v44 q0 4 5 4 h14 M105 440 h19" stroke="#cad9e3" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="138" y="448" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">最小授权限制每个角色的权限范围</text>
-<text x="138" y="482" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">权限分离让关键步骤相互制约</text>
-<path d="M40 532 H73" stroke="#254da1" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="40" cy="532" r="10" fill="#254da1"/>
-<circle cx="40" cy="532" r="4" fill="#ffffff"/>
-<rect x="72" y="504" width="506" height="114" rx="12" fill="#ffffff"/>
-<rect x="72" y="504" width="7" height="114" rx="3" fill="#254da1"/>
-<text x="94" y="537" text-anchor="start" font-size="26" font-weight="700" fill="#254da1">安全功能</text>
-<path d="M105 552 v44 q0 4 5 4 h14 M105 566 h19" stroke="#cad9e3" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="138" y="574" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">认证确认身份，授权控制操作</text>
-<text x="138" y="608" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">审计留下证据，保护数据与服务</text>
-<path d="M40 658 H73" stroke="#254da1" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="40" cy="658" r="10" fill="#254da1"/>
-<circle cx="40" cy="658" r="4" fill="#ffffff"/>
-<rect x="72" y="630" width="506" height="114" rx="12" fill="#ffffff"/>
-<rect x="72" y="630" width="7" height="114" rx="3" fill="#254da1"/>
-<text x="94" y="663" text-anchor="start" font-size="26" font-weight="700" fill="#254da1">安全模式</text>
-<path d="M105 678 v44 q0 4 5 4 h14 M105 692 h19" stroke="#cad9e3" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="138" y="700" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">把常见问题、约束和解法一起记</text>
-<text x="138" y="734" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">按风险选择模式，再落实到接口</text>
-<path d="M40 784 H73" stroke="#254da1" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="40" cy="784" r="10" fill="#254da1"/>
-<circle cx="40" cy="784" r="4" fill="#ffffff"/>
-<rect x="72" y="756" width="506" height="114" rx="12" fill="#ffffff"/>
-<rect x="72" y="756" width="7" height="114" rx="3" fill="#254da1"/>
-<text x="94" y="789" text-anchor="start" font-size="26" font-weight="700" fill="#254da1">威胁建模</text>
-<path d="M105 804 v44 q0 4 5 4 h14 M105 818 h19" stroke="#cad9e3" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="138" y="826" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">定目标、建模型、评风险、做缓解</text>
-<text x="138" y="860" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">用概率与影响排序，再验证和建档</text>
-<rect x="0" y="886" width="600" height="64" rx="0" fill="#e1ebff"/>
-<text x="300" y="927" text-anchor="middle" font-size="23" font-weight="650" fill="#254da1">如果成绩更正需要复核，谁能提出申请，谁能批准？</text>
+<path d="M616 327 C554 327 592 127 520 127" stroke="#3176db" stroke-width="7" stroke-linecap="round" fill="none"/>
+<path d="M368 127 C340 127 345 116 322 116" stroke="#3176db" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+<text x="314" y="72" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">逻辑架构看组件</text>
+<text x="314" y="106" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">物理架构看部署</text>
+<path d="M322 116 h-186" stroke="#3176db" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<path d="M368 127 C340 127 345 212 322 212" stroke="#3176db" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+<text x="314" y="168" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">把每条安全需求</text>
+<text x="314" y="202" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">落实到具体组件</text>
+<path d="M322 212 h-186" stroke="#3176db" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<rect x="368" y="96" width="152" height="62" rx="16" fill="#e2eeff"/>
+<text x="444" y="136.0" text-anchor="middle" font-size="25" font-weight="700" fill="#194f9e">架构职责</text>
+<path d="M616 357 C554 357 592 357 520 357" stroke="#009883" stroke-width="7" stroke-linecap="round" fill="none"/>
+<path d="M368 357 C340 357 345 346 322 346" stroke="#009883" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+<text x="314" y="336" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">精简接口、服务和功能</text>
+<path d="M322 346 h-258" stroke="#009883" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<path d="M368 357 C340 357 345 442 322 442" stroke="#009883" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+<text x="314" y="432" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">新账号默认只获必要权限</text>
+<path d="M322 442 h-282" stroke="#009883" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<rect x="368" y="326" width="152" height="62" rx="16" fill="#d8f5ed"/>
+<text x="444" y="366.0" text-anchor="middle" font-size="25" font-weight="700" fill="#006859">默认配置</text>
+<path d="M616 387 C554 387 592 587 520 587" stroke="#e6851b" stroke-width="7" stroke-linecap="round" fill="none"/>
+<path d="M368 587 C340 587 345 576 322 576" stroke="#e6851b" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+<text x="314" y="532" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">最小授权</text>
+<text x="314" y="566" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">每个角色只获必要权限</text>
+<path d="M322 576 h-258" stroke="#e6851b" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<path d="M368 587 C340 587 345 672 322 672" stroke="#e6851b" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+<text x="314" y="628" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">权限分离</text>
+<text x="314" y="662" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">关键步骤由不同角色完成</text>
+<path d="M322 672 h-282" stroke="#e6851b" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<rect x="368" y="556" width="152" height="62" rx="16" fill="#fff0d7"/>
+<text x="444" y="596.0" text-anchor="middle" font-size="25" font-weight="700" fill="#944800">授权原则</text>
+<path d="M816 327 C878 327 840 127 912 127" stroke="#8855ce" stroke-width="7" stroke-linecap="round" fill="none"/>
+<path d="M1064 127 C1092 127 1087 116 1110 116" stroke="#8855ce" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+<text x="1118" y="72" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">认证确认身份</text>
+<text x="1118" y="106" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">授权控制操作</text>
+<path d="M1110 116 h162" stroke="#8855ce" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<path d="M1064 127 C1092 127 1087 212 1110 212" stroke="#8855ce" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+<text x="1118" y="168" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">审计留下证据</text>
+<text x="1118" y="202" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">保护数据与服务</text>
+<path d="M1110 212 h186" stroke="#8855ce" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<rect x="912" y="96" width="152" height="62" rx="16" fill="#efe6ff"/>
+<text x="988" y="136.0" text-anchor="middle" font-size="25" font-weight="700" fill="#6434a0">安全功能</text>
+<path d="M816 357 C878 357 840 357 912 357" stroke="#dc5269" stroke-width="7" stroke-linecap="round" fill="none"/>
+<path d="M1064 357 C1092 357 1087 346 1110 346" stroke="#dc5269" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+<text x="1118" y="336" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">说明问题、约束和解法</text>
+<path d="M1110 346 h258" stroke="#dc5269" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<path d="M1064 357 C1092 357 1087 442 1110 442" stroke="#dc5269" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+<text x="1118" y="398" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">按风险选择模式</text>
+<text x="1118" y="432" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">再落实到接口</text>
+<path d="M1110 442 h186" stroke="#dc5269" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<rect x="912" y="326" width="152" height="62" rx="16" fill="#ffe6ed"/>
+<text x="988" y="366.0" text-anchor="middle" font-size="25" font-weight="700" fill="#a12c4b">安全模式</text>
+<path d="M816 387 C878 387 840 587 912 587" stroke="#2394b7" stroke-width="7" stroke-linecap="round" fill="none"/>
+<path d="M1064 587 C1092 587 1087 576 1110 576" stroke="#2394b7" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+<text x="1118" y="532" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">定目标、建模型</text>
+<text x="1118" y="566" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">评估风险、制定缓解措施</text>
+<path d="M1110 576 h282" stroke="#2394b7" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<path d="M1064 587 C1092 587 1087 672 1110 672" stroke="#2394b7" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+<text x="1118" y="628" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">用概率与影响排序</text>
+<text x="1118" y="662" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">再验证和建档</text>
+<path d="M1110 672 h210" stroke="#2394b7" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<rect x="912" y="556" width="152" height="62" rx="16" fill="#dcf4fa"/>
+<text x="988" y="596.0" text-anchor="middle" font-size="25" font-weight="700" fill="#126180">威胁建模</text>
+<rect x="599" y="304" width="234" height="106" rx="23" fill="#172e50"/>
+<text x="716" y="338" text-anchor="middle" font-size="19" font-weight="600" fill="#b9daf9">第 07 章</text>
+<text x="716" y="384.0" text-anchor="middle" font-size="31" font-weight="700" fill="#ffffff">软件安全设计</text>
 </g>
 </svg>
