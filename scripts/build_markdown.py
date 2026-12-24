@@ -1,9 +1,9 @@
 """从分章原题和精简答案生成连续阅读版与自测版。"""
 import re
 from pathlib import Path
+from progress import END, GUIDE, START, with_progress
 
 REVIEW = Path(__file__).resolve().parents[1] / 'review'
-GUIDE = '期末复习讲义.md'
 TEST = '空白自测卷.md'
 DAYS = {'第一天': (1, 2, 3, 5), '第二天': (6, 7, 8), '第三天': (9, 12, 14)}
 
@@ -11,7 +11,11 @@ DAYS = {'第一天': (1, 2, 3, 5), '第二天': (6, 7, 8), '第三天': (9, 12, 
 def intro(title, other, hint):
     lines = [f'# 软件安全技术 · {title[:-3]}',
              f'[快捷入口](../复习快捷入口.md) · [{other[:-3]}]({other}) · [考前速记](考前速记.md)',
-             hint, '## 目录']
+             hint]
+    if title == GUIDE:
+        days = ' · '.join(f'[{day}](#ch{numbers[0]:02})' for day, numbers in DAYS.items())
+        return [*lines, '<a id="目录"></a>', '## 复习进度', f'{START}\n{END}', days]
+    lines.append('## 目录')
     for day, numbers in DAYS.items():
         links = ' · '.join(f'[第 {n} 章](#ch{n:02})' for n in numbers)
         lines.append(f'**{day}**　{links}')
@@ -66,7 +70,8 @@ def build():
         guide.append(f'---\n\n{end} [开始今天的自测]({TEST}#ch{numbers[0]:02}) · [回到目录](#目录)')
         test.append(f'---\n\n{end} 重答漏点和卡住的题，再[回到目录](#目录)。')
     test.append('[最后 20 分钟看考前速记](考前速记.md) · [回到快捷入口](../复习快捷入口.md)')
-    return {REVIEW / name: '\n\n'.join(lines) + '\n' for name, lines in [(GUIDE, guide), (TEST, test)]}
+    return {REVIEW / GUIDE: with_progress('\n\n'.join(guide) + '\n'),
+            REVIEW / TEST: '\n\n'.join(test) + '\n'}
 
 
 if __name__ == '__main__':
