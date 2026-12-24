@@ -10,7 +10,7 @@ BOOK = ROOT / 'source/软件安全技术 机械工业出版社.pdf'
 
 def check_links():
     pages = {path: path.read_text(encoding='utf-8')
-             for path in [ROOT / 'README.md', *REVIEW.rglob('*.md')]}
+             for path in [*ROOT.glob('*.md'), *REVIEW.rglob('*.md')]}
     link_count = topics = covered = 0
     for path, text in pages.items():
         for label, href in re.findall(r'\[([^\]]+)\]\(([^)]+)\)', text):
