@@ -2,6 +2,7 @@
 import re
 from pathlib import Path
 from urllib.parse import unquote
+from build_markdown import build
 
 ROOT = Path(__file__).resolve().parents[1]
 REVIEW = ROOT / 'review'
@@ -11,6 +12,11 @@ BOOK = ROOT / 'source/软件安全技术 机械工业出版社.pdf'
 def check_links():
     pages = {path: path.read_text(encoding='utf-8')
              for path in [*ROOT.glob('*.md'), *REVIEW.rglob('*.md')]}
+    for path, expected in build().items():
+        if pages.get(path) != expected:
+            raise ValueError(f'{path.name} 需要更新，请运行 python3 scripts/build_markdown.py')
+    anchors = {path: re.findall(r'<a id="([^"]+)"></a>', text)
+               + re.findall(r'^## (.+)$', text, re.M) for path, text in pages.items()}
     link_count = topics = covered = 0
     for path, text in pages.items():
         for label, href in re.findall(r'\[([^\]]+)\]\(([^)]+)\)', text):
@@ -28,9 +34,7 @@ def check_links():
             elif not target.is_file():
                 raise ValueError(f'{path.name} 目标不存在 {href}')
             elif fragment and target.suffix == '.md':
-                content = pages[target]
-                ids = re.findall(r'<a id="([^"]+)"></a>|^## (.+)$', content, re.M)
-                if sum(fragment in entry for entry in ids) != 1:
+                if anchors[target].count(fragment) != 1:
                     raise ValueError(f'{path.name} 无效或重复的锚点 {href}')
             link_count += 1
 
