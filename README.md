@@ -1,6 +1,6 @@
 # 软件安全技术 · 期末复习
 
-[知识库（10 章 · 44 个知识点）](review/knowledge/README.md) · [期末复习讲义（PDF，20 页）](output/pdf/软件安全技术-期末复习讲义.pdf) · [空白自测卷（PDF，每章一页）](output/pdf/软件安全技术-期末概念题.pdf) · [考试范围原文](source/试题.md) · [教材扫描件（本地）](source/软件安全技术%20机械工业出版社.pdf)
+[知识库（10 章 · 44 个知识点）](review/knowledge/README.md) · [期末复习讲义（PDF，20 页）](output/pdf/软件安全技术-期末复习讲义.pdf) · [空白自测卷（PDF，每章一页）](output/pdf/软件安全技术-期末概念题.pdf) · [考试范围原文](source/试题.md) · [教材扫描件（PDF）](source/软件安全技术%20机械工业出版社.pdf)
 
 按考试说明整理了 **10 章 85 道概念题**。点击章名查看题干，能独立回答整道题后再勾选。题号沿用教材「思考与实践」，一道题内的多个小问合计为一题。
 
@@ -53,7 +53,7 @@ PDF 页从封面起算，比教材正文页码多 12。若阅读器未自动跳�
 
 ## 维护
 
-- `source/` 保存原始资料。教材 PDF 留在本地，换设备后按原文件名放回即可。
+- `source/` 保存考试范围和教材 PDF。换设备后克隆私有仓库，或在已有副本中运行 `git pull`，即可同步教材。保留原文件名和目录结构，方便从知识点跳转到教材页。
 - `review/chapters/` 每章一份 Markdown。修改题干时保留教材题号和分组标题，更新选题范围时同步修改本页目录。
 - `output/pdf/` 保存打印版。在 macOS 上安装 Google Chrome 后，运行 `python3 scripts/print_review.py` 从章节文件重新生成空白自测卷。勾选进度只保留在 Markdown 中。
 - `review/answers/` 保存逐题答案。每个二级标题开始新一页，三级标题保留题号、小节和书页。修改后运行 `python3 scripts/print_guide.py` 重建讲义，若调整分页请同步更新页码导航。

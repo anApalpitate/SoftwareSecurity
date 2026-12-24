@@ -1,5 +1,6 @@
-# 原始教材与扫描件只留在本地。保留 source/试题.md 和 output/pdf/ 下的成品。
+# 仅同步指定的课程教材，其他电子书和扫描件留在本地。
 /source/**/*.[pP][dD][fF]
+!/source/软件安全技术 机械工业出版社.pdf
 /source/**/*.[cC][aA][jJ]
 /source/**/*.[dD][jJ][vV][uU]
 /source/**/*.[eE][pP][uU][bB]
