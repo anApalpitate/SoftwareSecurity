@@ -1,0 +1,21 @@
+# 本地教材与扫描件
+/source/*.pdf
+/source/*.PDF
+/source/*.caj
+
+# 渲染、OCR 和导出中间文件
+/tmp/
+/.cache/
+__pycache__/
+*.py[cod]
+.venv/
+
+# 操作系统、编辑器与自动备份
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+~$*
