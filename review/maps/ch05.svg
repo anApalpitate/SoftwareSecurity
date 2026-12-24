@@ -1,52 +1,59 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1432" height="546" viewBox="0 0 1432 546" xml:lang="zh-CN">
+<svg xmlns="http://www.w3.org/2000/svg" width="1432" height="714" viewBox="0 0 1432 714" xml:lang="zh-CN">
 <title>软件安全开发模型</title><desc>开发活动怎样安排？ 做原型与交付第一批功能，目的有什么不同？</desc>
 <rect width="100%" height="100%" fill="#ffffff"/>
 <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
-<path d="M616 255 C554 255 592 137 520 137" stroke="#3176db" stroke-width="7" stroke-linecap="round" fill="none"/>
-<path d="M368 137 C340 137 345 126 322 126" stroke="#3176db" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-<text x="314" y="116" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">定义 → 开发 → 维护</text>
-<path d="M322 126 h-241" stroke="#3176db" stroke-width="2.2" stroke-linecap="round" fill="none"/>
-<path d="M368 137 C340 137 345 222 322 222" stroke="#3176db" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-<text x="314" y="178" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">过程列出任务</text>
-<text x="314" y="212" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">模型安排任务次序</text>
-<path d="M322 222 h-210" stroke="#3176db" stroke-width="2.2" stroke-linecap="round" fill="none"/>
-<rect x="368" y="106" width="152" height="62" rx="16" fill="#e2eeff"/>
-<text x="444" y="146.0" text-anchor="middle" font-size="25" font-weight="700" fill="#194f9e">三期八阶段</text>
-<path d="M616 291 C554 291 592 409 520 409" stroke="#009883" stroke-width="7" stroke-linecap="round" fill="none"/>
-<path d="M368 409 C340 409 345 398 322 398" stroke="#009883" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-<text x="314" y="354" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">瀑布重阶段</text>
-<text x="314" y="388" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">原型帮助澄清需求</text>
-<path d="M322 398 h-210" stroke="#009883" stroke-width="2.2" stroke-linecap="round" fill="none"/>
-<path d="M368 409 C340 409 345 494 322 494" stroke="#009883" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-<text x="314" y="450" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">增量分批交付</text>
-<text x="314" y="484" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">螺旋逐轮评估风险</text>
-<path d="M322 494 h-210" stroke="#009883" stroke-width="2.2" stroke-linecap="round" fill="none"/>
-<rect x="368" y="378" width="152" height="62" rx="16" fill="#d8f5ed"/>
-<text x="444" y="418.0" text-anchor="middle" font-size="25" font-weight="700" fill="#006859">选择模型</text>
-<path d="M816 255 C878 255 840 137 912 137" stroke="#e6851b" stroke-width="7" stroke-linecap="round" fill="none"/>
-<path d="M1064 137 C1092 137 1087 126 1110 126" stroke="#e6851b" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-<text x="1118" y="82" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">设计有保护</text>
-<text x="1118" y="116" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">默认配置限制权限</text>
-<path d="M1110 126 h210" stroke="#e6851b" stroke-width="2.2" stroke-linecap="round" fill="none"/>
-<path d="M1064 137 C1092 137 1087 222 1110 222" stroke="#e6851b" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-<text x="1118" y="178" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">部署便于更新</text>
-<text x="1118" y="212" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">持续沟通风险</text>
-<path d="M1110 222 h162" stroke="#e6851b" stroke-width="2.2" stroke-linecap="round" fill="none"/>
-<rect x="912" y="106" width="152" height="62" rx="16" fill="#fff0d7"/>
-<text x="988" y="146.0" text-anchor="middle" font-size="25" font-weight="700" fill="#944800">SD3+C</text>
-<path d="M816 291 C878 291 840 409 912 409" stroke="#8855ce" stroke-width="7" stroke-linecap="round" fill="none"/>
-<path d="M1064 409 C1092 409 1087 398 1110 398" stroke="#8855ce" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-<text x="1118" y="354" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">经典 SDL</text>
-<text x="1118" y="388" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">从培训延伸到发布后响应</text>
-<path d="M1110 398 h282" stroke="#8855ce" stroke-width="2.2" stroke-linecap="round" fill="none"/>
-<path d="M1064 409 C1092 409 1087 494 1110 494" stroke="#8855ce" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-<text x="1118" y="450" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">敏捷 SDL</text>
-<text x="1118" y="484" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">按迭代频率安排安全活动</text>
-<path d="M1110 494 h282" stroke="#8855ce" stroke-width="2.2" stroke-linecap="round" fill="none"/>
-<rect x="912" y="378" width="152" height="62" rx="16" fill="#efe6ff"/>
-<text x="988" y="418.0" text-anchor="middle" font-size="25" font-weight="700" fill="#6434a0">安全开发</text>
-<rect x="599" y="220" width="234" height="106" rx="23" fill="#172e50"/>
-<text x="716" y="254" text-anchor="middle" font-size="19" font-weight="600" fill="#b9daf9">第 05 章</text>
-<text x="716" y="300.0" text-anchor="middle" font-size="25.9" font-weight="700" fill="#ffffff">软件安全开发模型</text>
+<path d="M616 327 C554 327 592 127 520 127" stroke="#3176db" stroke-width="7" stroke-linecap="round" fill="none"/>
+<path d="M368 127 C340 127 345 116 322 116" stroke="#3176db" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+<text x="314" y="106" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">定义 → 开发 → 维护</text>
+<path d="M322 116 h-241" stroke="#3176db" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<path d="M368 127 C340 127 345 212 322 212" stroke="#3176db" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+<text x="314" y="168" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">过程列出任务</text>
+<text x="314" y="202" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">模型安排任务次序</text>
+<path d="M322 212 h-210" stroke="#3176db" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<rect x="368" y="96" width="152" height="62" rx="16" fill="#e2eeff"/>
+<text x="444" y="136.0" text-anchor="middle" font-size="25" font-weight="700" fill="#194f9e">三期八阶段</text>
+<path d="M616 357 C554 357 592 357 520 357" stroke="#009883" stroke-width="7" stroke-linecap="round" fill="none"/>
+<path d="M368 357 C340 357 345 346 322 346" stroke="#009883" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+<text x="314" y="302" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">瀑布重阶段</text>
+<text x="314" y="336" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">原型帮助澄清需求</text>
+<path d="M322 346 h-210" stroke="#009883" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<path d="M368 357 C340 357 345 442 322 442" stroke="#009883" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+<text x="314" y="398" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">增量分批交付</text>
+<text x="314" y="432" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">螺旋逐轮评估风险</text>
+<path d="M322 442 h-210" stroke="#009883" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<rect x="368" y="326" width="152" height="62" rx="16" fill="#d8f5ed"/>
+<text x="444" y="366.0" text-anchor="middle" font-size="25" font-weight="700" fill="#006859">选择模型</text>
+<path d="M616 387 C554 387 592 587 520 587" stroke="#e6851b" stroke-width="7" stroke-linecap="round" fill="none"/>
+<path d="M368 587 C340 587 345 576 322 576" stroke="#e6851b" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+<text x="314" y="566" text-anchor="end" font-size="22.3" font-weight="500" fill="#142e43">培训 → 需求 → 设计 → 实施</text>
+<path d="M322 576 h-298" stroke="#e6851b" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<path d="M368 587 C340 587 345 672 322 672" stroke="#e6851b" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+<text x="314" y="662" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">验证 → 发布 → 响应</text>
+<path d="M322 672 h-241" stroke="#e6851b" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<rect x="368" y="556" width="152" height="62" rx="16" fill="#fff0d7"/>
+<text x="444" y="596.0" text-anchor="middle" font-size="25" font-weight="700" fill="#944800">经典 SDL</text>
+<path d="M816 339 C878 339 840 221 912 221" stroke="#8855ce" stroke-width="7" stroke-linecap="round" fill="none"/>
+<path d="M1064 221 C1092 221 1087 210 1110 210" stroke="#8855ce" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+<text x="1118" y="166" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">设计有保护</text>
+<text x="1118" y="200" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">默认配置限制权限</text>
+<path d="M1110 210 h210" stroke="#8855ce" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<path d="M1064 221 C1092 221 1087 306 1110 306" stroke="#8855ce" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+<text x="1118" y="262" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">部署便于更新</text>
+<text x="1118" y="296" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">持续沟通风险</text>
+<path d="M1110 306 h162" stroke="#8855ce" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<rect x="912" y="190" width="152" height="62" rx="16" fill="#efe6ff"/>
+<text x="988" y="230.0" text-anchor="middle" font-size="25" font-weight="700" fill="#6434a0">SD3+C</text>
+<path d="M816 375 C878 375 840 493 912 493" stroke="#dc5269" stroke-width="7" stroke-linecap="round" fill="none"/>
+<path d="M1064 493 C1092 493 1087 482 1110 482" stroke="#dc5269" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+<text x="1118" y="472" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">短迭代取代阶段式推进</text>
+<path d="M1110 482 h258" stroke="#dc5269" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<path d="M1064 493 C1092 493 1087 578 1110 578" stroke="#dc5269" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+<text x="1118" y="568" text-anchor="start" font-size="20.6" font-weight="500" fill="#142e43">每轮必做、初期完成、分组轮换</text>
+<path d="M1110 578 h298" stroke="#dc5269" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<rect x="912" y="462" width="152" height="62" rx="16" fill="#ffe6ed"/>
+<text x="988" y="502.0" text-anchor="middle" font-size="25" font-weight="700" fill="#a12c4b">敏捷 SDL</text>
+<rect x="599" y="304" width="234" height="106" rx="23" fill="#172e50"/>
+<text x="716" y="338" text-anchor="middle" font-size="19" font-weight="600" fill="#b9daf9">第 05 章</text>
+<text x="716" y="384.0" text-anchor="middle" font-size="25.9" font-weight="700" fill="#ffffff">软件安全开发模型</text>
 </g>
 </svg>

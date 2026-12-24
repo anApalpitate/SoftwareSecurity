@@ -15,25 +15,25 @@
 <text x="444" y="146.0" text-anchor="middle" font-size="25" font-weight="700" fill="#194f9e">交付过程</text>
 <path d="M616 291 C554 291 592 409 520 409" stroke="#009883" stroke-width="7" stroke-linecap="round" fill="none"/>
 <path d="M368 409 C340 409 345 398 322 398" stroke="#009883" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-<text x="314" y="354" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">类型约束操作</text>
-<text x="314" y="388" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">容量限制写入量</text>
-<path d="M322 398 h-186" stroke="#009883" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<text x="314" y="354" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">检查格式与数值范围</text>
+<text x="314" y="388" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">核实操作权限</text>
+<path d="M322 398 h-234" stroke="#009883" stroke-width="2.2" stroke-linecap="round" fill="none"/>
 <path d="M368 409 C340 409 345 494 322 494" stroke="#009883" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-<text x="314" y="450" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">存放 C 字符串时</text>
-<text x="314" y="484" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">为结束符留出空间</text>
-<path d="M322 494 h-210" stroke="#009883" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<text x="314" y="484" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">未获授权的操作默认拒绝</text>
+<path d="M322 494 h-282" stroke="#009883" stroke-width="2.2" stroke-linecap="round" fill="none"/>
 <rect x="368" y="378" width="152" height="62" rx="16" fill="#d8f5ed"/>
-<text x="444" y="418.0" text-anchor="middle" font-size="25" font-weight="700" fill="#006859">类型和容量</text>
+<text x="444" y="418.0" text-anchor="middle" font-size="25" font-weight="700" fill="#006859">输入验证</text>
 <path d="M816 255 C878 255 840 137 912 137" stroke="#e6851b" stroke-width="7" stroke-linecap="round" fill="none"/>
 <path d="M1064 137 C1092 137 1087 126 1110 126" stroke="#e6851b" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-<text x="1118" y="82" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">检查格式与数值范围</text>
-<text x="1118" y="116" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">核实操作权限</text>
-<path d="M1110 126 h234" stroke="#e6851b" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<text x="1118" y="82" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">类型约束操作</text>
+<text x="1118" y="116" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">容量限制写入量</text>
+<path d="M1110 126 h186" stroke="#e6851b" stroke-width="2.2" stroke-linecap="round" fill="none"/>
 <path d="M1064 137 C1092 137 1087 222 1110 222" stroke="#e6851b" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-<text x="1118" y="212" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">未获授权的操作默认拒绝</text>
-<path d="M1110 222 h282" stroke="#e6851b" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<text x="1118" y="178" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">存放 C 字符串时</text>
+<text x="1118" y="212" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">为结束符留出空间</text>
+<path d="M1110 222 h210" stroke="#e6851b" stroke-width="2.2" stroke-linecap="round" fill="none"/>
 <rect x="912" y="106" width="152" height="62" rx="16" fill="#fff0d7"/>
-<text x="988" y="146.0" text-anchor="middle" font-size="25" font-weight="700" fill="#944800">输入验证</text>
+<text x="988" y="146.0" text-anchor="middle" font-size="25" font-weight="700" fill="#944800">类型和容量</text>
 <path d="M816 291 C878 291 840 409 912 409" stroke="#8855ce" stroke-width="7" stroke-linecap="round" fill="none"/>
 <path d="M1064 409 C1092 409 1087 398 1110 398" stroke="#8855ce" stroke-width="2.6" stroke-linecap="round" fill="none"/>
 <text x="1118" y="354" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">语言层约束类型</text>

@@ -18,9 +18,9 @@
 <text x="314" y="388" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">架构与规模影响复杂度</text>
 <path d="M322 398 h-258" stroke="#009883" stroke-width="2.2" stroke-linecap="round" fill="none"/>
 <path d="M368 409 C340 409 345 494 322 494" stroke="#009883" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-<text x="314" y="450" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">技术或场景改变</text>
-<text x="314" y="484" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">原有假设可能失效</text>
-<path d="M322 494 h-210" stroke="#009883" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<text x="314" y="450" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">技术与场景变化</text>
+<text x="314" y="484" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">还要考虑开发投入和知识</text>
+<path d="M322 494 h-282" stroke="#009883" stroke-width="2.2" stroke-linecap="round" fill="none"/>
 <rect x="368" y="378" width="152" height="62" rx="16" fill="#d8f5ed"/>
 <text x="444" y="418.0" text-anchor="middle" font-size="25" font-weight="700" fill="#006859">解释成因</text>
 <path d="M816 255 C878 255 840 137 912 137" stroke="#e6851b" stroke-width="7" stroke-linecap="round" fill="none"/>

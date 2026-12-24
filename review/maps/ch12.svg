@@ -4,46 +4,46 @@
 <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
 <path d="M616 255 C554 255 592 137 520 137" stroke="#3176db" stroke-width="7" stroke-linecap="round" fill="none"/>
 <path d="M368 137 C340 137 345 126 322 126" stroke="#3176db" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-<text x="314" y="82" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">进程组织资源</text>
-<text x="314" y="116" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">线程执行任务</text>
-<path d="M322 126 h-162" stroke="#3176db" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<text x="314" y="82" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">分清传播特征</text>
+<text x="314" y="116" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">行为表现和危害目的</text>
+<path d="M322 126 h-234" stroke="#3176db" stroke-width="2.2" stroke-linecap="round" fill="none"/>
 <path d="M368 137 C340 137 345 222 322 222" stroke="#3176db" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-<text x="314" y="178" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">服务在后台运行</text>
-<text x="314" y="212" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">注册表保存配置</text>
-<path d="M322 222 h-186" stroke="#3176db" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<text x="314" y="212" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">多类特征可以同时出现</text>
+<path d="M322 222 h-258" stroke="#3176db" stroke-width="2.2" stroke-linecap="round" fill="none"/>
 <rect x="368" y="106" width="152" height="62" rx="16" fill="#e2eeff"/>
-<text x="444" y="146.0" text-anchor="middle" font-size="25" font-weight="700" fill="#194f9e">系统组件</text>
+<text x="444" y="146.0" text-anchor="middle" font-size="25" font-weight="700" fill="#194f9e">六类概念</text>
 <path d="M616 291 C554 291 592 409 520 409" stroke="#009883" stroke-width="7" stroke-linecap="round" fill="none"/>
 <path d="M368 409 C340 409 345 398 322 398" stroke="#009883" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-<text x="314" y="354" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">分清传播特征</text>
-<text x="314" y="388" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">行为表现和危害目的</text>
-<path d="M322 398 h-234" stroke="#009883" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<text x="314" y="388" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">限制资产使用以索取钱财</text>
+<path d="M322 398 h-282" stroke="#009883" stroke-width="2.2" stroke-linecap="round" fill="none"/>
 <path d="M368 409 C340 409 345 494 322 494" stroke="#009883" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-<text x="314" y="484" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">多类特征可以同时出现</text>
+<text x="314" y="450" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">即使数据没有泄露</text>
+<text x="314" y="484" text-anchor="end" font-size="24" font-weight="500" fill="#142e43">无法使用也损害可用性</text>
 <path d="M322 494 h-258" stroke="#009883" stroke-width="2.2" stroke-linecap="round" fill="none"/>
 <rect x="368" y="378" width="152" height="62" rx="16" fill="#d8f5ed"/>
-<text x="444" y="418.0" text-anchor="middle" font-size="25" font-weight="700" fill="#006859">六类概念</text>
+<text x="444" y="418.0" text-anchor="middle" font-size="25" font-weight="700" fill="#006859">勒索与损害</text>
 <path d="M816 255 C878 255 840 137 912 137" stroke="#e6851b" stroke-width="7" stroke-linecap="round" fill="none"/>
 <path d="M1064 137 C1092 137 1087 126 1110 126" stroke="#e6851b" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-<text x="1118" y="116" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">限制资产使用以索取钱财</text>
-<path d="M1110 126 h282" stroke="#e6851b" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<text x="1118" y="82" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">核实来源，及时更新</text>
+<text x="1118" y="116" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">做好培训与备份</text>
+<path d="M1110 126 h234" stroke="#e6851b" stroke-width="2.2" stroke-linecap="round" fill="none"/>
 <path d="M1064 137 C1092 137 1087 222 1110 222" stroke="#e6851b" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-<text x="1118" y="178" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">即使数据没有泄露</text>
-<text x="1118" y="212" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">无法使用也损害可用性</text>
-<path d="M1110 222 h258" stroke="#e6851b" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<text x="1118" y="178" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">报告、隔离和处置后</text>
+<text x="1118" y="212" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">验证恢复结果</text>
+<path d="M1110 222 h234" stroke="#e6851b" stroke-width="2.2" stroke-linecap="round" fill="none"/>
 <rect x="912" y="106" width="152" height="62" rx="16" fill="#fff0d7"/>
-<text x="988" y="146.0" text-anchor="middle" font-size="25" font-weight="700" fill="#944800">勒索与损害</text>
+<text x="988" y="146.0" text-anchor="middle" font-size="25" font-weight="700" fill="#944800">防治与恢复</text>
 <path d="M816 291 C878 291 840 409 912 409" stroke="#8855ce" stroke-width="7" stroke-linecap="round" fill="none"/>
 <path d="M1064 409 C1092 409 1087 398 1110 398" stroke="#8855ce" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-<text x="1118" y="354" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">核实来源，及时更新</text>
-<text x="1118" y="388" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">做好培训与备份</text>
-<path d="M1110 398 h234" stroke="#8855ce" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<text x="1118" y="354" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">进程组织资源</text>
+<text x="1118" y="388" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">线程执行任务</text>
+<path d="M1110 398 h162" stroke="#8855ce" stroke-width="2.2" stroke-linecap="round" fill="none"/>
 <path d="M1064 409 C1092 409 1087 494 1110 494" stroke="#8855ce" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-<text x="1118" y="450" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">报告、隔离和处置后</text>
-<text x="1118" y="484" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">验证恢复结果</text>
-<path d="M1110 494 h234" stroke="#8855ce" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<text x="1118" y="450" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">服务在后台运行</text>
+<text x="1118" y="484" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">注册表保存配置</text>
+<path d="M1110 494 h186" stroke="#8855ce" stroke-width="2.2" stroke-linecap="round" fill="none"/>
 <rect x="912" y="378" width="152" height="62" rx="16" fill="#efe6ff"/>
-<text x="988" y="418.0" text-anchor="middle" font-size="25" font-weight="700" fill="#6434a0">防治与恢复</text>
+<text x="988" y="418.0" text-anchor="middle" font-size="25" font-weight="700" fill="#6434a0">系统组件</text>
 <rect x="599" y="220" width="234" height="106" rx="23" fill="#172e50"/>
 <text x="716" y="254" text-anchor="middle" font-size="19" font-weight="600" fill="#b9daf9">第 12 章</text>
 <text x="716" y="300.0" text-anchor="middle" font-size="31" font-weight="700" fill="#ffffff">恶意代码防治</text>
