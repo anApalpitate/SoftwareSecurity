@@ -1,17 +1,36 @@
-# 本地教材与扫描件
-/source/*.pdf
-/source/*.PDF
-/source/*.caj
+# 原始教材与扫描件只留在本地。保留 source/试题.md 和 output/pdf/ 下的成品。
+/source/**/*.[pP][dD][fF]
+/source/**/*.[cC][aA][jJ]
+/source/**/*.[dD][jJ][vV][uU]
+/source/**/*.[eE][pP][uU][bB]
+/source/scans/
 
 # 渲染、OCR 和导出中间文件
 /tmp/
 /.cache/
+*.log
+
+# Python 环境与工具缓存
 __pycache__/
 *.py[cod]
 .venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# 本地配置与密钥
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
 
 # 操作系统、编辑器与自动备份
 .DS_Store
+._*
 Thumbs.db
 .idea/
 .vscode/
@@ -19,3 +38,5 @@ Thumbs.db
 *.swo
 *~
 ~$*
+*.bak
+*.tmp
