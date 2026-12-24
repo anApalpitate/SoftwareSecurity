@@ -3,6 +3,7 @@ from html import escape
 from pathlib import Path
 import re
 import subprocess
+from functools import lru_cache
 from tempfile import TemporaryDirectory
 
 from print_review import CHROME, ROOT
@@ -50,11 +51,43 @@ a {color:#09645f;text-decoration:underline;font-family:Arial,'PingFang SC',sans-
 """
 
 
+@lru_cache(maxsize=None)
+def knowledge_targets():
+    """速记页的知识点在讲义内指向该主题第一道题。"""
+    targets = {}
+    for path in (REVIEW / 'knowledge').glob('ch*.md'):
+        for section in re.split(r'^## ', path.read_text(), flags=re.M)[1:]:
+            heading, body = section.split('\n', 1)
+            first = re.search(r'answers/(ch\d+)\.md#(q\d+)', body)
+            if first:
+                targets[f'knowledge/{path.name}#{heading}'] = f'{first[1]}-{first[2]}'
+    return targets
+
+
+def pdf_link(match):
+    """只输出讲义内可用的目标。独立阅读 PDF 时无需访问本地 Markdown。"""
+    label, url = match.groups()
+    if url.startswith('https://'):
+        return f'<a href="{url}">{label}</a>'
+    chapter = re.fullmatch(r'answers/ch(\d+)\.md', url)
+    reference = re.match(r'第 (\d+) 章 (\d+)', label)
+    if chapter:
+        dest = f'ch{chapter[1]}-q1'
+    elif reference:
+        dest = f'ch{int(reference[1]):02}-q{reference[2]}'
+    elif url == '考前速记.md':
+        dest = 'quick'
+    elif url in knowledge_targets():
+        dest = knowledge_targets()[url]
+    else:
+        return label
+    return f'<a href="#{dest}">{label}</a>'
+
+
 def inline(s):
     s = escape(s)
     s = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', s)
-    return re.sub(r'\[(.*?)\]\((.*?)\)', lambda m: (
-        f'<a href="{m[2]}">{m[1]}</a>' if m[2].startswith('https://') else m[1]), s)
+    return re.sub(r'\[(.*?)\]\((.*?)\)', pdf_link, s)
 
 
 def block(s):
@@ -75,18 +108,28 @@ def block(s):
     return f'<p>{inline(s)}</p>'
 
 
-def sections(content, kind):
+def sections(content, kind, chapter=''):
     parts = re.split(r'^## ' if kind=='plan' else r'^### ',content,flags=re.M)
     out = [block(s) for s in parts[0].strip().split('\n\n') if s]
     for part in parts[1:]:
         head,*paras = part.strip().split('\n\n')
         name,_,ref=head.partition('｜')
         name=re.sub(r'^(\d+)\. ',lambda m:f'<b>{int(m[1]):02}</b>',escape(name))
-        if kind=='answer':
-            ref='§ '+ref.replace(' · ','　书页 ')
-        note=f'<small>{escape(ref)}</small>' if ref else ''
+        anchor = ''
+        if kind == 'answer':
+            meta = re.fullmatch(r'(.+?) <a id="(q\d+)"></a>',ref)
+            rel = re.search(r'\(ch(\d+)\.md#q(\d+)\)$',paras[0])
+            if not meta or not rel:
+                raise ValueError(f'{chapter} 缺少题号或关联链接 {head}')
+            paras.pop(0)
+            anchor = f' id="{chapter}-{meta[2]}"'
+            ref = '§ ' + escape(meta[1]).replace(' · ','　书页 ')
+            ref += f'　<a href="#ch{rel[1]}-q{rel[2]}">关联 {int(rel[1])}-{rel[2]}</a>'
+        else:
+            ref = inline(ref)
+        note=f'<small>{ref}</small>' if ref else ''
         h = note+name if kind=='answer' else name+note
-        out.append(f'<section><h2>{h}</h2>'+''.join(block(p) for p in paras)+'</section>')
+        out.append(f'<section{anchor}><h2>{h}</h2>'+''.join(block(p) for p in paras)+'</section>')
     return ''.join(out)
 
 
@@ -106,10 +149,14 @@ def build():
         for i,g in enumerate(groups,1):
             title,body=g.strip().split('\n',1)
             footer='用题号回到原题。先回忆，再展开答案。' if quick else '题号沿用章末习题　 /　教材 PDF 页码 = 书页 + 12'
-            pages.append((kind,label+f'　 {i} / {len(groups)}',title,sections(body,kind),footer))
+            pages.append((kind,label+f'　 {i} / {len(groups)}',title,sections(body,kind,path.stem),footer))
     html=['<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>软件安全技术 · 期末复习讲义</title>',f'<style>{CSS}</style><body>']
     for n,(kind,label,h,body,foot) in enumerate(pages,1):
-        html.append(f"""<article class="{kind}"><header><span>软件安全技术　 /　期末复习讲义</span><span>{label}</span></header>
+        anchor = ' id="start"' if n == 1 else (' id="quick"' if kind=='quick' and pages[n-2][0]!='quick' else '')
+        home = '软件安全技术　 /　期末复习讲义'
+        if n != 1:
+            home = f'<a href="#start">{home}</a>'
+        html.append(f"""<article class="{kind}"{anchor}><header><span>{home}</span><span>{label}</span></header>
           <h1>{h}</h1><main>{body}</main><footer><span>{foot}</span><span>{n:02}　/　{len(pages):02}</span></footer></article>""")
     html.append("""<script>
     for (const el of document.querySelectorAll('main')) {

@@ -1,6 +1,6 @@
 # 软件安全技术 · 期末复习
 
-[期末复习讲义（PDF，20 页）](output/pdf/软件安全技术-期末复习讲义.pdf) · [空白自测卷（PDF，每章一页）](output/pdf/软件安全技术-期末概念题.pdf) · [考试范围原文](source/试题.md) · [教材扫描件（本地）](source/软件安全技术%20机械工业出版社.pdf)
+[知识库（10 章 · 44 个知识点）](review/knowledge/README.md) · [期末复习讲义（PDF，20 页）](output/pdf/软件安全技术-期末复习讲义.pdf) · [空白自测卷（PDF，每章一页）](output/pdf/软件安全技术-期末概念题.pdf) · [考试范围原文](source/试题.md) · [教材扫描件（本地）](source/软件安全技术%20机械工业出版社.pdf)
 
 按考试说明整理了 **10 章 85 道概念题**。点击章名查看题干，能独立回答整道题后再勾选。题号沿用教材「思考与实践」，一道题内的多个小问合计为一题。
 
@@ -16,20 +16,26 @@
 
 最后 20 分钟看 [考前速记](review/考前速记.md)（讲义第 19–20 页）。第 9 章第 9、10 题限概念与评价目标，未列操作流程和工具清单。第 12 章第 2 题用危害、传播与可见表现对照六类恶意代码。讲义是教材复习提要，题量不代表试卷分值。
 
+## 从题目回查概念
+
+在 Markdown 原题中点击「知识点」或「答案」，再按知识点下方的题号回到相应答案。条目中的书页可跳转到本地教材。举例可见 [主客体矩阵](review/knowledge/ch06.md#主客体矩阵与需求跟踪) → [权限分离](review/knowledge/ch07.md#最小授权与权限分离) → [安全功能验证](review/knowledge/ch09.md#安全功能与剩余风险)。
+
+PDF 讲义内点击首页章号、题旁「关联」或末两页的题号可在讲义内跳转，点击页眉左侧回到首页。Markdown 知识库独立保存，空白自测卷不显示知识点提示。
+
 ## 原题与答案
 
-| 章节与原题 | 精简答案 | 习题节 | 原题号 | 教材页 | PDF 页 |
-| --- | :---: | :---: | :---: | ---: | ---: |
-| [第 1 章　软件安全概述](review/chapters/ch01.md) | [答案](review/answers/ch01.md) | 1.5 | 1–12 | 20 | [32](source/软件安全技术%20机械工业出版社.pdf#page=32) |
-| [第 2 章　软件漏洞概述](review/chapters/ch02.md) | [答案](review/answers/ch02.md) | 2.4 | 1–7 | 41 | [53](source/软件安全技术%20机械工业出版社.pdf#page=53) |
-| [第 3 章　Windows 系统典型漏洞分析](review/chapters/ch03.md) | [答案](review/answers/ch03.md) | 3.3 | 1–5 | 73 | [85](source/软件安全技术%20机械工业出版社.pdf#page=85) |
-| [第 5 章　软件安全开发模型](review/chapters/ch05.md) | [答案](review/answers/ch05.md) | 5.3 | 1–6 | 134–135 | [146](source/软件安全技术%20机械工业出版社.pdf#page=146)、[147](source/软件安全技术%20机械工业出版社.pdf#page=147) |
-| [第 6 章　软件安全需求分析](review/chapters/ch06.md) | [答案](review/answers/ch06.md) | 6.4 | 1–14 | 158 | [170](source/软件安全技术%20机械工业出版社.pdf#page=170) |
-| [第 7 章　软件安全设计](review/chapters/ch07.md) | [答案](review/answers/ch07.md) | 7.5 | 1–14 | 191 | [203](source/软件安全技术%20机械工业出版社.pdf#page=203) |
-| [第 8 章　软件安全编码](review/chapters/ch08.md) | [答案](review/answers/ch08.md) | 8.4 | 1–7 | 211–212 | [223](source/软件安全技术%20机械工业出版社.pdf#page=223)、[224](source/软件安全技术%20机械工业出版社.pdf#page=224) |
-| [第 9 章　软件安全测试](review/chapters/ch09.md) | [答案](review/answers/ch09.md) | 9.6 | 1–10 | 238–239 | [250](source/软件安全技术%20机械工业出版社.pdf#page=250)、[251](source/软件安全技术%20机械工业出版社.pdf#page=251) |
-| [第 12 章　恶意代码防治](review/chapters/ch12.md) | [答案](review/answers/ch12.md) | 12.4 | 1–6 | 341 | [353](source/软件安全技术%20机械工业出版社.pdf#page=353) |
-| [第 14 章　软件知识产权保护](review/chapters/ch14.md) | [答案](review/answers/ch14.md) | 14.3 | 1–4 | 382 | [394](source/软件安全技术%20机械工业出版社.pdf#page=394) |
+| 章节与原题 | 精简答案 | 知识库 | 习题节 | 原题号 | 教材页 | PDF 页 |
+| --- | :---: | :---: | :---: | :---: | ---: | ---: |
+| [第 1 章　软件安全概述](review/chapters/ch01.md) | [答案](review/answers/ch01.md) | [知识点](review/knowledge/ch01.md) | 1.5 | 1–12 | 20 | [32](source/软件安全技术%20机械工业出版社.pdf#page=32) |
+| [第 2 章　软件漏洞概述](review/chapters/ch02.md) | [答案](review/answers/ch02.md) | [知识点](review/knowledge/ch02.md) | 2.4 | 1–7 | 41 | [53](source/软件安全技术%20机械工业出版社.pdf#page=53) |
+| [第 3 章　Windows 系统典型漏洞分析](review/chapters/ch03.md) | [答案](review/answers/ch03.md) | [知识点](review/knowledge/ch03.md) | 3.3 | 1–5 | 73 | [85](source/软件安全技术%20机械工业出版社.pdf#page=85) |
+| [第 5 章　软件安全开发模型](review/chapters/ch05.md) | [答案](review/answers/ch05.md) | [知识点](review/knowledge/ch05.md) | 5.3 | 1–6 | 134–135 | [146](source/软件安全技术%20机械工业出版社.pdf#page=146)、[147](source/软件安全技术%20机械工业出版社.pdf#page=147) |
+| [第 6 章　软件安全需求分析](review/chapters/ch06.md) | [答案](review/answers/ch06.md) | [知识点](review/knowledge/ch06.md) | 6.4 | 1–14 | 158 | [170](source/软件安全技术%20机械工业出版社.pdf#page=170) |
+| [第 7 章　软件安全设计](review/chapters/ch07.md) | [答案](review/answers/ch07.md) | [知识点](review/knowledge/ch07.md) | 7.5 | 1–14 | 191 | [203](source/软件安全技术%20机械工业出版社.pdf#page=203) |
+| [第 8 章　软件安全编码](review/chapters/ch08.md) | [答案](review/answers/ch08.md) | [知识点](review/knowledge/ch08.md) | 8.4 | 1–7 | 211–212 | [223](source/软件安全技术%20机械工业出版社.pdf#page=223)、[224](source/软件安全技术%20机械工业出版社.pdf#page=224) |
+| [第 9 章　软件安全测试](review/chapters/ch09.md) | [答案](review/answers/ch09.md) | [知识点](review/knowledge/ch09.md) | 9.6 | 1–10 | 238–239 | [250](source/软件安全技术%20机械工业出版社.pdf#page=250)、[251](source/软件安全技术%20机械工业出版社.pdf#page=251) |
+| [第 12 章　恶意代码防治](review/chapters/ch12.md) | [答案](review/answers/ch12.md) | [知识点](review/knowledge/ch12.md) | 12.4 | 1–6 | 341 | [353](source/软件安全技术%20机械工业出版社.pdf#page=353) |
+| [第 14 章　软件知识产权保护](review/chapters/ch14.md) | [答案](review/answers/ch14.md) | [知识点](review/knowledge/ch14.md) | 14.3 | 1–4 | 382 | [394](source/软件安全技术%20机械工业出版社.pdf#page=394) |
 
 PDF 页从封面起算，比教材正文页码多 12。若阅读器未自动跳转，可直接输入表中 PDF 页码。第 5、8、9 章的概念题跨页。
 
@@ -51,4 +57,5 @@ PDF 页从封面起算，比教材正文页码多 12。若阅读器未自动跳�
 - `review/chapters/` 每章一份 Markdown。修改题干时保留教材题号和分组标题，更新选题范围时同步修改本页目录。
 - `output/pdf/` 保存打印版。在 macOS 上安装 Google Chrome 后，运行 `python3 scripts/print_review.py` 从章节文件重新生成空白自测卷。勾选进度只保留在 Markdown 中。
 - `review/answers/` 保存逐题答案。每个二级标题开始新一页，三级标题保留题号、小节和书页。修改后运行 `python3 scripts/print_guide.py` 重建讲义，若调整分页请同步更新页码导航。
+- `review/knowledge/` 每章一份，二级标题供知识点链接定位。保留答案标题末尾的题号锚点。运行 `python3 scripts/check_links.py` 检查相对路径、锚点和题号。
 - `tmp/` 存放本地临时文件，不进入版本库。

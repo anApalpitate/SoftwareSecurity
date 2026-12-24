@@ -53,7 +53,9 @@ def chapter(path, page, total):
             count += 1
             if not match or int(match[1]) != count:
                 raise ValueError(f'{path.name} 题号或格式错误 {line}')
-            questions.append(f'<p><i></i><b>{count:02}</b><span>{escape(match[2])}</span></p>')
+            # Markdown 题后的查阅链接不印在空白卷上。
+            question = match[2].partition('　[知识点](')[0]
+            questions.append(f'<p><i></i><b>{count:02}</b><span>{escape(question)}</span></p>')
     if f'第 1–{count} 题' not in source:
         raise ValueError(f'{path.name} 标题与题量不符')
     layout = 'dense' if count >= 12 else 'sparse' if count <= 7 else ''
