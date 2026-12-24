@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="802" viewBox="0 0 600 802" lang="zh-CN">
+<title>学生可以查分，为什么不能改分？</title><desc>只核对学号能保证权限正确吗？从需求一路讲到验收，第三天再复述最后一步。</desc>
+<g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect width="600" height="802" fill="#f6f8fb"/>
+<rect x="0" y="0" width="600" height="110" rx="0" fill="#142e43"/>
+<rect x="26" y="22" width="8" height="18" rx="3" fill="#f5ba62"/>
+<text x="46" y="39" text-anchor="start" font-size="20" font-weight="600" fill="#cde2eb">第 06–09 章    /    成绩系统案例</text>
+<text x="25" y="86" text-anchor="start" font-size="33" font-weight="700" fill="#ffffff">学生可以查分，为什么不能改分？</text>
+<path d="M511 36 L540 21 L570 36" stroke="#95bac7" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="511" cy="36" r="6" fill="#9cdace"/>
+<circle cx="540" cy="21" r="6" fill="#f5ba62"/>
+<circle cx="570" cy="36" r="6" fill="#9cdace"/>
+<path d="M65 212 l0 60 m-6 -7 l6 7 6 -7" stroke="#254da1" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="65" cy="175" r="34" fill="#254da1"/>
+<text x="65" y="184" text-anchor="middle" font-size="27" font-weight="700" fill="#ffffff">06</text>
+<rect x="120" y="132" width="460" height="130" rx="12" fill="#ffffff"/>
+<text x="136" y="167" text-anchor="start" font-size="25" font-weight="700" fill="#254da1">需求  /  写出可验收的规则</text>
+<text x="136" y="209" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">学生只能查自己的成绩。</text>
+<text x="136" y="243" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">学生没有改分权限。</text>
+<path d="M65 362 l0 60 m-6 -7 l6 7 6 -7" stroke="#254da1" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="65" cy="325" r="34" fill="#254da1"/>
+<text x="65" y="334" text-anchor="middle" font-size="27" font-weight="700" fill="#ffffff">07</text>
+<rect x="120" y="282" width="460" height="130" rx="12" fill="#ffffff"/>
+<text x="136" y="317" text-anchor="start" font-size="25" font-weight="700" fill="#254da1">设计  /  确定谁来执行规则</text>
+<text x="136" y="359" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">认证确认身份，授权判断能否操作。</text>
+<text x="136" y="393" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">让查询和改分都经过权限检查。</text>
+<path d="M65 512 l0 60 m-6 -7 l6 7 6 -7" stroke="#254da1" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="65" cy="475" r="34" fill="#254da1"/>
+<text x="65" y="484" text-anchor="middle" font-size="27" font-weight="700" fill="#ffffff">08</text>
+<rect x="120" y="432" width="460" height="130" rx="12" fill="#ffffff"/>
+<text x="136" y="467" text-anchor="start" font-size="25" font-weight="700" fill="#254da1">编码  /  让每次操作受约束</text>
+<text x="136" y="509" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">查询时核对记录的归属。</text>
+<text x="136" y="543" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">对未获授权的修改请求，默认拒绝。</text>
+<circle cx="65" cy="625" r="34" fill="#254da1"/>
+<text x="65" y="634" text-anchor="middle" font-size="27" font-weight="700" fill="#ffffff">09</text>
+<rect x="120" y="582" width="460" height="130" rx="12" fill="#ffffff"/>
+<text x="136" y="617" text-anchor="start" font-size="25" font-weight="700" fill="#254da1">测试  /  对照规则核对结果</text>
+<text x="136" y="659" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">本人查分应允许，读取他人成绩应拒绝。</text>
+<text x="136" y="693" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">学生改分应拒绝，已有记录保持不变。</text>
+<rect x="0" y="738" width="600" height="64" rx="0" fill="#e1ebff"/>
+<text x="300" y="779" text-anchor="middle" font-size="23" font-weight="650" fill="#254da1">认证通过只说明“是谁”，授权才决定“能做什么”。</text>
+</g>
+</svg>

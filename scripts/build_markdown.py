@@ -2,10 +2,10 @@
 import re
 from pathlib import Path
 from progress import END, GUIDE, START, with_progress
+from study_maps import ATLAS, DAYS, MAPS, atlas, guide_maps, knowledge_page
 
 REVIEW = Path(__file__).resolve().parents[1] / 'review'
 TEST = '空白自测卷.md'
-DAYS = {'第一天': (1, 2, 3, 5), '第二天': (6, 7, 8), '第三天': (9, 12, 14)}
 
 
 def intro(title, other, hint):
@@ -14,7 +14,8 @@ def intro(title, other, hint):
              hint]
     if title == GUIDE:
         days = ' · '.join(f'[{day}](#ch{numbers[0]:02})' for day, numbers in DAYS.items())
-        return [*lines, '<a id="目录"></a>', '## 复习进度', f'{START}\n{END}', days]
+        lines[1] += f' · [知识图册]({ATLAS})'
+        return [*lines, '<a id="目录"></a>', '## 复习进度', f'{START}\n{END}', days, guide_maps(0)]
     lines.append('## 目录')
     for day, numbers in DAYS.items():
         links = ' · '.join(f'[第 {n} 章](#ch{n:02})' for n in numbers)
@@ -43,6 +44,7 @@ def build():
             source = (REVIEW / 'chapters' / f'{ch}.md').read_text()
             heading = f'## {source.splitlines()[0][2:]} <a id="{ch}"></a>'
             guide.extend([heading, f'[本章知识点](knowledge/{ch}.md) · [本章自测]({TEST}#{ch}) · [目录](#目录)'])
+            guide.append(guide_maps(n))
             test.extend([heading, f'[分章题单](chapters/{ch}.md) · [目录](#目录)'])
             questions = re.findall(r'^- \[[ xX]\] \*\*(\d+)\.\*\* (.*?)　\[知识点\]', source, re.M)
             answers = (REVIEW / 'answers' / f'{ch}.md').read_text()
@@ -70,11 +72,14 @@ def build():
         guide.append(f'---\n\n{end} [开始今天的自测]({TEST}#ch{numbers[0]:02}) · [回到目录](#目录)')
         test.append(f'---\n\n{end} 重答漏点和卡住的题，再[回到目录](#目录)。')
     test.append('[最后 20 分钟看考前速记](考前速记.md) · [回到快捷入口](../复习快捷入口.md)')
-    return {REVIEW / GUIDE: with_progress('\n\n'.join(guide) + '\n'),
+    return {**dict(knowledge_page(n) for n in [0, *MAPS]),
+            REVIEW / ATLAS: atlas(),
+            REVIEW / GUIDE: with_progress('\n\n'.join(guide) + '\n'),
             REVIEW / TEST: '\n\n'.join(test) + '\n'}
 
 
 if __name__ == '__main__':
     for path, content in build().items():
-        path.write_text(content, encoding='utf-8')
+        if not path.exists() or path.read_text() != content:
+            path.write_text(content, encoding='utf-8')
         print(path.name)

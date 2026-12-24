@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="785" viewBox="0 0 600 785" lang="zh-CN">
+<title>最小授权与权限分离</title><desc>限制教师只改自己课程的成绩，能否阻止教师独自批准更正？</desc>
+<g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect width="600" height="785" fill="#f6f8fb"/>
+<rect x="0" y="0" width="600" height="110" rx="0" fill="#142e43"/>
+<rect x="26" y="22" width="8" height="18" rx="3" fill="#f5ba62"/>
+<text x="46" y="39" text-anchor="start" font-size="20" font-weight="600" fill="#cde2eb">第 07 章    /    同一场景，两项原则</text>
+<text x="25" y="86" text-anchor="start" font-size="33" font-weight="700" fill="#ffffff">最小授权与权限分离</text>
+<path d="M511 36 L540 21 L570 36" stroke="#95bac7" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="511" cy="36" r="6" fill="#9cdace"/>
+<circle cx="540" cy="21" r="6" fill="#f5ba62"/>
+<circle cx="570" cy="36" r="6" fill="#9cdace"/>
+<text x="24" y="158" text-anchor="start" font-size="27" font-weight="700" fill="#254da1">最小授权 · 每个人能做多少？</text>
+<rect x="26" y="186" width="548" height="60" rx="12" fill="#e1ebff"/>
+<text x="300.0" y="224.16" text-anchor="middle" font-size="24" font-weight="700" fill="#254da1">教师拥有成绩录入权限</text>
+<path d="M114 253 l0 33 m-6 -7 l6 7 6 -7" stroke="#41586c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="30" y="295" width="170" height="89" rx="12" fill="#ffffff"/>
+<text x="115" y="328" text-anchor="middle" font-size="22" font-weight="550" fill="#41586c">对象</text>
+<text x="115" y="366" text-anchor="middle" font-size="25" font-weight="700" fill="#254da1">所授课程</text>
+<path d="M299 253 l0 33 m-6 -7 l6 7 6 -7" stroke="#41586c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="215" y="295" width="170" height="89" rx="12" fill="#ffffff"/>
+<text x="300" y="328" text-anchor="middle" font-size="22" font-weight="550" fill="#41586c">操作</text>
+<text x="300" y="366" text-anchor="middle" font-size="25" font-weight="700" fill="#254da1">录入成绩</text>
+<path d="M484 253 l0 33 m-6 -7 l6 7 6 -7" stroke="#41586c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="400" y="295" width="170" height="89" rx="12" fill="#ffffff"/>
+<text x="485" y="328" text-anchor="middle" font-size="22" font-weight="550" fill="#41586c">时间</text>
+<text x="485" y="366" text-anchor="middle" font-size="25" font-weight="700" fill="#254da1">录入期内</text>
+<path d="M24 420 H576" stroke="#cad9e3" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="24" y="477" text-anchor="start" font-size="27" font-weight="700" fill="#734084">权限分离 · 一个人能办完吗？</text>
+<rect x="25" y="514" width="222" height="117" rx="12" fill="#f1e5f7"/>
+<text x="136" y="557" text-anchor="middle" font-size="23" font-weight="550" fill="#734084">任课教师</text>
+<text x="136" y="601" text-anchor="middle" font-size="27" font-weight="700" fill="#734084">申请更正</text>
+<rect x="352" y="514" width="222" height="117" rx="12" fill="#f1e5f7"/>
+<text x="463" y="557" text-anchor="middle" font-size="23" font-weight="550" fill="#734084">独立审批人</text>
+<text x="463" y="601" text-anchor="middle" font-size="27" font-weight="700" fill="#734084">复核并决定</text>
+<path d="M258 574 l82 0 m-7 -6 l7 6 -7 6" stroke="#734084" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="300" y="684" text-anchor="middle" font-size="24" font-weight="500" fill="#142e43">申请人不得批准自己的成绩更正申请。</text>
+<rect x="0" y="721" width="600" height="64" rx="0" fill="#e1ebff"/>
+<text x="300" y="762" text-anchor="middle" font-size="22.2" font-weight="650" fill="#254da1">可以同时限制单人的权限范围，并让关键步骤相互制约。</text>
+</g>
+</svg>

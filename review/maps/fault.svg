@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="762" viewBox="0 0 600 762" lang="zh-CN">
+<title>缺陷、失效与漏洞的关系</title><desc>程序中有缺陷却一直工作正常，这和存在安全风险矛盾吗？</desc>
+<g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect width="600" height="762" fill="#f6f8fb"/>
+<rect x="0" y="0" width="600" height="110" rx="0" fill="#142e43"/>
+<rect x="26" y="22" width="8" height="18" rx="3" fill="#f5ba62"/>
+<text x="46" y="39" text-anchor="start" font-size="20" font-weight="600" fill="#cde2eb">第 02 章    /    概念辨析</text>
+<text x="25" y="86" text-anchor="start" font-size="33" font-weight="700" fill="#ffffff">缺陷、失效与漏洞的关系</text>
+<path d="M511 36 L540 21 L570 36" stroke="#95bac7" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="511" cy="36" r="6" fill="#9cdace"/>
+<circle cx="540" cy="21" r="6" fill="#f5ba62"/>
+<circle cx="570" cy="36" r="6" fill="#9cdace"/>
+<rect x="146" y="130" width="308" height="58" rx="12" fill="#daefe8"/>
+<text x="300.0" y="167.16" text-anchor="middle" font-size="24" font-weight="700" fill="#00685e">错误 · 人做错了判断</text>
+<path d="M300 195 l0 37 m-6 -7 l6 7 6 -7" stroke="#41586c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="320" y="221" text-anchor="start" font-size="21" font-weight="500" fill="#41586c">可能留下</text>
+<rect x="89" y="240" width="422" height="60" rx="12" fill="#142e43"/>
+<text x="300.0" y="278.84" text-anchor="middle" font-size="26" font-weight="700" fill="#ffffff">缺陷 · 问题留在产品中</text>
+<path d="M300 300 V325 H157 V350 M300 325 H443 V350" stroke="#41586c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="25" y="349" width="264" height="53" rx="12" fill="#daefe8"/>
+<text x="157.0" y="383.66" text-anchor="middle" font-size="24" font-weight="700" fill="#00685e">看运行结果</text>
+<rect x="311" y="349" width="264" height="53" rx="12" fill="#ffebca"/>
+<text x="443.0" y="383.66" text-anchor="middle" font-size="24" font-weight="700" fill="#944307">看安全影响</text>
+<text x="157" y="444" text-anchor="middle" font-size="23" font-weight="500" fill="#142e43">特定条件下被触发</text>
+<path d="M157 459 l0 31 m-6 -7 l6 7 6 -7" stroke="#41586c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="26" y="500" width="262" height="56" rx="12" fill="#daefe8"/>
+<text x="157.0" y="536.16" text-anchor="middle" font-size="24" font-weight="700" fill="#00685e">故障 · 运行异常</text>
+<path d="M157 566 l0 39 m-6 -7 l6 7 6 -7" stroke="#41586c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="170" y="595" text-anchor="start" font-size="21" font-weight="500" fill="#41586c">可能导致</text>
+<rect x="26" y="616" width="262" height="56" rx="12" fill="#daefe8"/>
+<text x="157.0" y="652.16" text-anchor="middle" font-size="24" font-weight="700" fill="#00685e">失效 · 功能未达要求</text>
+<text x="443" y="445" text-anchor="middle" font-size="23" font-weight="500" fill="#142e43">在具体环境中</text>
+<text x="443" y="483" text-anchor="middle" font-size="23" font-weight="500" fill="#142e43">弱点可被利用</text>
+<text x="443" y="521" text-anchor="middle" font-size="23" font-weight="500" fill="#142e43">并能损害安全属性</text>
+<path d="M443 541 l0 64 m-6 -7 l6 7 6 -7" stroke="#41586c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="312" y="616" width="262" height="56" rx="12" fill="#ffebca"/>
+<text x="443.0" y="652.16" text-anchor="middle" font-size="24" font-weight="700" fill="#944307">漏洞 · 存在安全风险</text>
+<rect x="0" y="698" width="600" height="64" rx="0" fill="#daefe8"/>
+<text x="300" y="739" text-anchor="middle" font-size="23" font-weight="650" fill="#00685e">缺陷可能长期未触发。判断漏洞还要看安全后果。</text>
+</g>
+</svg>

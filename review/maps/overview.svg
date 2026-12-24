@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="804" viewBox="0 0 600 804" lang="zh-CN">
+<title>全书总览 · 四个问题串起十章</title><desc>从任意一行开始，解释为什么需要下一章的知识。箭头表示复习顺序。</desc>
+<g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect width="600" height="804" fill="#f6f8fb"/>
+<rect x="0" y="0" width="600" height="110" rx="0" fill="#142e43"/>
+<rect x="26" y="22" width="8" height="18" rx="3" fill="#f5ba62"/>
+<text x="46" y="39" text-anchor="start" font-size="20" font-weight="600" fill="#cde2eb">全书导航    /    按问题选一条线索</text>
+<text x="25" y="86" text-anchor="start" font-size="33" font-weight="700" fill="#ffffff">全书总览 · 四个问题串起十章</text>
+<path d="M511 36 L540 21 L570 36" stroke="#95bac7" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="511" cy="36" r="6" fill="#9cdace"/>
+<circle cx="540" cy="21" r="6" fill="#f5ba62"/>
+<circle cx="570" cy="36" r="6" fill="#9cdace"/>
+<text x="24" y="156" text-anchor="start" font-size="26" font-weight="700" fill="#142e43">缺陷何时影响安全？</text>
+<rect x="22" y="174" width="112" height="78" rx="12" fill="#daefe8"/>
+<text x="78.0" y="203" text-anchor="middle" font-size="20" font-weight="550" fill="#00685e">第 1 章</text>
+<text x="78.0" y="237" text-anchor="middle" font-size="24" font-weight="700" fill="#00685e">保护目标</text>
+<path d="M141 214 l22 0 m-7 -6 l7 6 -7 6" stroke="#00685e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="170" y="174" width="112" height="78" rx="12" fill="#daefe8"/>
+<text x="226.0" y="203" text-anchor="middle" font-size="20" font-weight="550" fill="#00685e">第 2 章</text>
+<text x="226.0" y="237" text-anchor="middle" font-size="24" font-weight="700" fill="#00685e">缺陷性质</text>
+<path d="M289 214 l22 0 m-7 -6 l7 6 -7 6" stroke="#00685e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="318" y="174" width="112" height="78" rx="12" fill="#daefe8"/>
+<text x="374.0" y="203" text-anchor="middle" font-size="20" font-weight="550" fill="#00685e">第 3 章</text>
+<text x="374.0" y="237" text-anchor="middle" font-size="24" font-weight="700" fill="#00685e">容量边界</text>
+<path d="M437 214 l22 0 m-7 -6 l7 6 -7 6" stroke="#00685e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="466" y="174" width="112" height="78" rx="12" fill="#daefe8"/>
+<text x="522.0" y="203" text-anchor="middle" font-size="20" font-weight="550" fill="#00685e">第 8 章</text>
+<text x="522.0" y="237" text-anchor="middle" font-size="24" font-weight="700" fill="#00685e">编码约束</text>
+<text x="24" y="310" text-anchor="start" font-size="26" font-weight="700" fill="#142e43">学生能查分，为什么不能改分？</text>
+<rect x="22" y="328" width="112" height="78" rx="12" fill="#e1ebff"/>
+<text x="78.0" y="357" text-anchor="middle" font-size="20" font-weight="550" fill="#254da1">第 6 章</text>
+<text x="78.0" y="391" text-anchor="middle" font-size="24" font-weight="700" fill="#254da1">需求</text>
+<path d="M141 368 l22 0 m-7 -6 l7 6 -7 6" stroke="#254da1" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="170" y="328" width="112" height="78" rx="12" fill="#e1ebff"/>
+<text x="226.0" y="357" text-anchor="middle" font-size="20" font-weight="550" fill="#254da1">第 7 章</text>
+<text x="226.0" y="391" text-anchor="middle" font-size="24" font-weight="700" fill="#254da1">权限设计</text>
+<path d="M289 368 l22 0 m-7 -6 l7 6 -7 6" stroke="#254da1" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="318" y="328" width="112" height="78" rx="12" fill="#e1ebff"/>
+<text x="374.0" y="357" text-anchor="middle" font-size="20" font-weight="550" fill="#254da1">第 8 章</text>
+<text x="374.0" y="391" text-anchor="middle" font-size="24" font-weight="700" fill="#254da1">规则实现</text>
+<path d="M437 368 l22 0 m-7 -6 l7 6 -7 6" stroke="#254da1" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="466" y="328" width="112" height="78" rx="12" fill="#e1ebff"/>
+<text x="522.0" y="357" text-anchor="middle" font-size="20" font-weight="550" fill="#254da1">第 9 章</text>
+<text x="522.0" y="391" text-anchor="middle" font-size="24" font-weight="700" fill="#254da1">验证</text>
+<text x="24" y="464" text-anchor="start" font-size="26" font-weight="700" fill="#142e43">交付以后还要做什么？</text>
+<rect x="22" y="482" width="160" height="78" rx="12" fill="#f1e5f7"/>
+<text x="102.0" y="511" text-anchor="middle" font-size="20" font-weight="550" fill="#734084">第 5 章</text>
+<text x="102.0" y="545" text-anchor="middle" font-size="24" font-weight="700" fill="#734084">发布与响应</text>
+<path d="M189 522 l22 0 m-7 -6 l7 6 -7 6" stroke="#734084" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="218" y="482" width="160" height="78" rx="12" fill="#f1e5f7"/>
+<text x="298.0" y="511" text-anchor="middle" font-size="20" font-weight="550" fill="#734084">第 2 章</text>
+<text x="298.0" y="545" text-anchor="middle" font-size="24" font-weight="700" fill="#734084">修复与披露</text>
+<path d="M385 522 l22 0 m-7 -6 l7 6 -7 6" stroke="#734084" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="414" y="482" width="160" height="78" rx="12" fill="#f1e5f7"/>
+<text x="494.0" y="511" text-anchor="middle" font-size="20" font-weight="550" fill="#734084">第 12 章</text>
+<text x="494.0" y="545" text-anchor="middle" font-size="24" font-weight="700" fill="#734084">防治与恢复</text>
+<text x="24" y="618" text-anchor="start" font-size="26" font-weight="700" fill="#142e43">有使用许可，软件就一定安全吗？</text>
+<rect x="22" y="636" width="160" height="78" rx="12" fill="#ffebca"/>
+<text x="102.0" y="665" text-anchor="middle" font-size="20" font-weight="550" fill="#944307">第 14 章</text>
+<text x="102.0" y="699" text-anchor="middle" font-size="24" font-weight="700" fill="#944307">许可边界</text>
+<path d="M189 676 l22 0 m-7 -6 l7 6 -7 6" stroke="#944307" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="218" y="636" width="160" height="78" rx="12" fill="#ffebca"/>
+<text x="298.0" y="665" text-anchor="middle" font-size="20" font-weight="550" fill="#944307">第 14 章</text>
+<text x="298.0" y="699" text-anchor="middle" font-size="24" font-weight="700" fill="#944307">版权保护</text>
+<path d="M385 676 l22 0 m-7 -6 l7 6 -7 6" stroke="#944307" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="414" y="636" width="160" height="78" rx="12" fill="#ffebca"/>
+<text x="494.0" y="665" text-anchor="middle" font-size="20" font-weight="550" fill="#944307">第 1 章</text>
+<text x="494.0" y="699" text-anchor="middle" font-size="24" font-weight="700" fill="#944307">整体安全</text>
+<rect x="0" y="740" width="600" height="64" rx="0" fill="#daefe8"/>
+<text x="300" y="781" text-anchor="middle" font-size="23" font-weight="650" fill="#00685e">箭头表示复习顺序。试着说明相邻两章有什么联系。</text>
+</g>
+</svg>

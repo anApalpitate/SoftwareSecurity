@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="839" viewBox="0 0 600 839" lang="zh-CN">
+<title>开发模型与安全开发生命周期</title><desc>先说项目最需要解决的问题，再说明安全活动应该安排在何时。</desc>
+<g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect width="600" height="839" fill="#f6f8fb"/>
+<rect x="0" y="0" width="600" height="110" rx="0" fill="#142e43"/>
+<rect x="26" y="22" width="8" height="18" rx="3" fill="#f5ba62"/>
+<text x="46" y="39" text-anchor="start" font-size="20" font-weight="600" fill="#cde2eb">第 05 章    /    过程与模型</text>
+<text x="25" y="86" text-anchor="start" font-size="33" font-weight="700" fill="#ffffff">开发模型与安全开发生命周期</text>
+<path d="M511 36 L540 21 L570 36" stroke="#95bac7" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="511" cy="36" r="6" fill="#9cdace"/>
+<circle cx="540" cy="21" r="6" fill="#f5ba62"/>
+<circle cx="570" cy="36" r="6" fill="#9cdace"/>
+<text x="26" y="155" text-anchor="start" font-size="26" font-weight="700" fill="#142e43">先问：项目最需要解决什么？</text>
+<text x="30" y="210" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">需求稳定，按阶段验收</text>
+<path d="M307 201 l56 0 m-7 -6 l7 6 -7 6" stroke="#41586c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="387" y="175" width="184" height="51" rx="12" fill="#daefe8"/>
+<text x="479.0" y="208.66" text-anchor="middle" font-size="24" font-weight="700" fill="#00685e">瀑布模型</text>
+<text x="30" y="275" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">需求模糊，先收集反馈</text>
+<path d="M307 266 l56 0 m-7 -6 l7 6 -7 6" stroke="#41586c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="387" y="240" width="184" height="51" rx="12" fill="#daefe8"/>
+<text x="479.0" y="273.66" text-anchor="middle" font-size="24" font-weight="700" fill="#00685e">快速原型</text>
+<text x="30" y="340" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">希望分批交付可用功能</text>
+<path d="M307 331 l56 0 m-7 -6 l7 6 -7 6" stroke="#41586c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="387" y="305" width="184" height="51" rx="12" fill="#daefe8"/>
+<text x="479.0" y="338.66" text-anchor="middle" font-size="24" font-weight="700" fill="#00685e">增量模型</text>
+<text x="30" y="405" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">每轮都要先评估风险</text>
+<path d="M307 396 l56 0 m-7 -6 l7 6 -7 6" stroke="#41586c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="387" y="370" width="184" height="51" rx="12" fill="#daefe8"/>
+<text x="479.0" y="403.66" text-anchor="middle" font-size="24" font-weight="700" fill="#00685e">螺旋模型</text>
+<text x="26" y="478" text-anchor="start" font-size="26" font-weight="700" fill="#142e43">再问：何时开展安全活动？</text>
+<rect x="22" y="498" width="556" height="120" rx="12" fill="#ffffff"/>
+<text x="40" y="535" text-anchor="start" font-size="25" font-weight="700" fill="#00685e">经典 SDL</text>
+<text x="40" y="573" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">培训 → 需求 → 设计 → 实施</text>
+<text x="40" y="605" text-anchor="start" font-size="24" font-weight="500" fill="#142e43">→ 验证 → 发布 → 响应</text>
+<rect x="22" y="629" width="556" height="127" rx="12" fill="#ffffff"/>
+<text x="40" y="667" text-anchor="start" font-size="25" font-weight="700" fill="#00685e">敏捷 SDL</text>
+<text x="40" y="703" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">项目初期完成板载型要求，每轮落实必做项。</text>
+<text x="40" y="739" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">存储桶型要求按计划轮换。</text>
+<rect x="0" y="775" width="600" height="64" rx="0" fill="#daefe8"/>
+<text x="300" y="816" text-anchor="middle" font-size="22.3" font-weight="650" fill="#00685e">经典 SDL 在瀑布各阶段加入安全活动，并向两端延伸。</text>
+</g>
+</svg>

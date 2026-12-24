@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="698" viewBox="0 0 600 698" lang="zh-CN">
+<title>怎样描述一个软件漏洞？</title><desc>同一类软件弱点，会只对应一条公开漏洞记录吗？</desc>
+<g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect width="600" height="698" fill="#f6f8fb"/>
+<rect x="0" y="0" width="600" height="110" rx="0" fill="#142e43"/>
+<rect x="26" y="22" width="8" height="18" rx="3" fill="#f5ba62"/>
+<text x="46" y="39" text-anchor="start" font-size="20" font-weight="600" fill="#cde2eb">第 02 章    /    软件漏洞概述</text>
+<text x="25" y="86" text-anchor="start" font-size="33" font-weight="700" fill="#ffffff">怎样描述一个软件漏洞？</text>
+<path d="M511 36 L540 21 L570 36" stroke="#95bac7" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="511" cy="36" r="6" fill="#9cdace"/>
+<circle cx="540" cy="21" r="6" fill="#f5ba62"/>
+<circle cx="570" cy="36" r="6" fill="#9cdace"/>
+<path d="M40 110 V532" stroke="#00685e" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40 154 H73" stroke="#00685e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="40" cy="154" r="10" fill="#00685e"/>
+<circle cx="40" cy="154" r="4" fill="#ffffff"/>
+<rect x="72" y="126" width="506" height="114" rx="12" fill="#ffffff"/>
+<rect x="72" y="126" width="7" height="114" rx="3" fill="#00685e"/>
+<text x="94" y="159" text-anchor="start" font-size="26" font-weight="700" fill="#00685e">区分概念</text>
+<path d="M105 174 v44 q0 4 5 4 h14 M105 188 h19" stroke="#cad9e3" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="138" y="196" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">人会犯错，产品有缺陷，服务会失效</text>
+<text x="138" y="230" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">漏洞还要看可利用性和安全后果</text>
+<path d="M40 280 H73" stroke="#00685e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="40" cy="280" r="10" fill="#00685e"/>
+<circle cx="40" cy="280" r="4" fill="#ffffff"/>
+<rect x="72" y="252" width="506" height="114" rx="12" fill="#ffffff"/>
+<rect x="72" y="252" width="7" height="114" rx="3" fill="#00685e"/>
+<text x="94" y="285" text-anchor="start" font-size="26" font-weight="700" fill="#00685e">解释成因</text>
+<path d="M105 300 v44 q0 4 5 4 h14 M105 314 h19" stroke="#cad9e3" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="138" y="322" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">架构与规模影响系统的复杂性</text>
+<text x="138" y="356" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">技术或场景改变，原有假设可能失效</text>
+<path d="M40 406 H73" stroke="#00685e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="40" cy="406" r="10" fill="#00685e"/>
+<circle cx="40" cy="406" r="4" fill="#ffffff"/>
+<rect x="72" y="378" width="506" height="114" rx="12" fill="#ffffff"/>
+<rect x="72" y="378" width="7" height="114" rx="3" fill="#00685e"/>
+<text x="94" y="411" text-anchor="start" font-size="26" font-weight="700" fill="#00685e">分类与分级</text>
+<path d="M105 426 v44 q0 4 5 4 h14 M105 440 h19" stroke="#cad9e3" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="138" y="448" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">CVE 指具体记录，CWE 指弱点类型</text>
+<text x="138" y="482" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">CPE 标识平台，CVSS 表示严重程度</text>
+<path d="M40 532 H73" stroke="#00685e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="40" cy="532" r="10" fill="#00685e"/>
+<circle cx="40" cy="532" r="4" fill="#ffffff"/>
+<rect x="72" y="504" width="506" height="114" rx="12" fill="#ffffff"/>
+<rect x="72" y="504" width="7" height="114" rx="3" fill="#00685e"/>
+<text x="94" y="537" text-anchor="start" font-size="26" font-weight="700" fill="#00685e">管理与披露</text>
+<path d="M105 552 v44 q0 4 5 4 h14 M105 566 h19" stroke="#cad9e3" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="138" y="574" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">预防 → 收集 → 消减 → 发布</text>
+<text x="138" y="608" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">厂商验证修复，用户部署更新</text>
+<rect x="0" y="634" width="600" height="64" rx="0" fill="#daefe8"/>
+<text x="300" y="675" text-anchor="middle" font-size="23" font-weight="650" fill="#00685e">同一类软件弱点，会只对应一条公开漏洞记录吗？</text>
+</g>
+</svg>

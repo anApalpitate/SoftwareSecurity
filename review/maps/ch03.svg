@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="572" viewBox="0 0 600 572" lang="zh-CN">
+<title>内存安全要分清哪些边界？</title><desc>把缓冲区从栈移到堆，为什么仍要检查它的容量？</desc>
+<g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect width="600" height="572" fill="#f6f8fb"/>
+<rect x="0" y="0" width="600" height="110" rx="0" fill="#142e43"/>
+<rect x="26" y="22" width="8" height="18" rx="3" fill="#f5ba62"/>
+<text x="46" y="39" text-anchor="start" font-size="20" font-weight="600" fill="#cde2eb">第 03 章    /    Windows 系统典型漏洞分析</text>
+<text x="25" y="86" text-anchor="start" font-size="33" font-weight="700" fill="#ffffff">内存安全要分清哪些边界？</text>
+<path d="M511 36 L540 21 L570 36" stroke="#95bac7" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="511" cy="36" r="6" fill="#9cdace"/>
+<circle cx="540" cy="21" r="6" fill="#f5ba62"/>
+<circle cx="570" cy="36" r="6" fill="#9cdace"/>
+<path d="M40 110 V406" stroke="#00685e" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40 154 H73" stroke="#00685e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="40" cy="154" r="10" fill="#00685e"/>
+<circle cx="40" cy="154" r="4" fill="#ffffff"/>
+<rect x="72" y="126" width="506" height="114" rx="12" fill="#ffffff"/>
+<rect x="72" y="126" width="7" height="114" rx="3" fill="#00685e"/>
+<text x="94" y="159" text-anchor="start" font-size="26" font-weight="700" fill="#00685e">存放与寿命</text>
+<path d="M105 174 v44 q0 4 5 4 h14 M105 188 h19" stroke="#cad9e3" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="138" y="196" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">栈随函数调用变化，堆对象可动态分配</text>
+<text x="138" y="230" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">代码区存指令，数据区存全局数据等</text>
+<path d="M40 280 H73" stroke="#00685e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="40" cy="280" r="10" fill="#00685e"/>
+<circle cx="40" cy="280" r="4" fill="#ffffff"/>
+<rect x="72" y="252" width="506" height="114" rx="12" fill="#ffffff"/>
+<rect x="72" y="252" width="7" height="114" rx="3" fill="#00685e"/>
+<text x="94" y="285" text-anchor="start" font-size="26" font-weight="700" fill="#00685e">容量边界</text>
+<path d="M105 300 v44 q0 4 5 4 h14 M105 314 h19" stroke="#cad9e3" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="138" y="322" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">缓冲区描述用途，堆和栈描述位置</text>
+<text x="138" y="356" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">写入量必须受实际可用空间约束</text>
+<path d="M40 406 H73" stroke="#00685e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="40" cy="406" r="10" fill="#00685e"/>
+<circle cx="40" cy="406" r="4" fill="#ffffff"/>
+<rect x="72" y="378" width="506" height="114" rx="12" fill="#ffffff"/>
+<rect x="72" y="378" width="7" height="114" rx="3" fill="#00685e"/>
+<text x="94" y="411" text-anchor="start" font-size="26" font-weight="700" fill="#00685e">分层保护</text>
+<path d="M105 426 v44 q0 4 5 4 h14 M105 440 h19" stroke="#cad9e3" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="138" y="448" text-anchor="start" font-size="19.5" font-weight="500" fill="#142e43">/GS 保护栈，DEP 限制执行，ASLR 随机化布局</text>
+<text x="138" y="482" text-anchor="start" font-size="22.9" font-weight="500" fill="#142e43">SafeSEH 管异常入口，EMET 集成保护</text>
+<rect x="0" y="508" width="600" height="64" rx="0" fill="#daefe8"/>
+<text x="300" y="549" text-anchor="middle" font-size="23" font-weight="650" fill="#00685e">把缓冲区从栈移到堆，为什么仍要检查它的容量？</text>
+</g>
+</svg>

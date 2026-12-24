@@ -1,6 +1,8 @@
 # 软件安全技术 · 期末复习
 
-**[复习快捷入口](复习快捷入口.md)** · 按天打开讲义、自测卷和各章知识点、原题、答案。
+**[复习快捷入口](复习快捷入口.md)** · **[知识图册](review/知识图册.md)** · [全书总览](review/知识图册.md#map-overview)
+
+初学时在知识库看图，自测时在讲义章首按需展开。考前打开图册，按天回顾 [概念辨析](review/知识图册.md#map-fault)、[成绩系统案例](review/知识图册.md#map-grades) 和 [六类恶意代码](review/知识图册.md#map-types)。
 
 [期末讲义](review/期末复习讲义.md) · [空白自测卷](review/空白自测卷.md) · [知识库（44 个知识点）](review/knowledge/README.md) · [考前速记](review/考前速记.md) · [考试范围](source/试题.md)
 
@@ -63,6 +65,8 @@ PDF 页从封面起算，比教材正文页码多 12。若阅读器未自动跳�
 [打印讲义](output/pdf/软件安全技术-期末复习讲义.pdf) · [打印自测卷](output/pdf/软件安全技术-期末概念题.pdf) · [教材扫描件](source/软件安全技术%20机械工业出版社.pdf)
 
 ## 维护
+
+图解在 `scripts/study_maps.py` 和 `scripts/draw_maps.py` 中维护，三处入口共用 `review/maps/` 下的 SVG。修改图解后先运行 `python3 scripts/draw_maps.py`，再生成并校验 Markdown。分章知识库中 `<!-- map:… -->` 到 `<!-- /map -->` 之间的内容会自动更新，个人笔记请写在标记外。
 
 - 讲义和自测卷的 Markdown 合集由分章原题、答案生成。修改分章资料后运行 `python3 scripts/build_markdown.py`，再运行 `python3 scripts/check_links.py`。重新生成时会按章号和题号保留讲义中的勾选。讲义与分章题单各自记录进度。
 - `source/` 保存考试范围和教材 PDF。换设备后克隆私有仓库，或在已有副本中运行 `git pull`，即可同步教材。保留原文件名和目录结构，方便从知识点跳转到教材页。

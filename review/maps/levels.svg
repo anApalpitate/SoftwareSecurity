@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="903" viewBox="0 0 600 903" lang="zh-CN">
+<title>等级保护 · 定级与能力</title><desc>遮住表格，判断“严重危害国家安全”对应哪一级，再说出该级的能力名称。</desc>
+<g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect width="600" height="903" fill="#f6f8fb"/>
+<rect x="0" y="0" width="600" height="110" rx="0" fill="#142e43"/>
+<rect x="26" y="22" width="8" height="18" rx="3" fill="#f5ba62"/>
+<text x="46" y="39" text-anchor="start" font-size="20" font-weight="600" fill="#cde2eb">第 06 章    /    教材第 145–148 页</text>
+<text x="25" y="86" text-anchor="start" font-size="33" font-weight="700" fill="#ffffff">等级保护 · 定级与能力</text>
+<path d="M511 36 L540 21 L570 36" stroke="#95bac7" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="511" cy="36" r="6" fill="#9cdace"/>
+<circle cx="540" cy="21" r="6" fill="#f5ba62"/>
+<circle cx="570" cy="36" r="6" fill="#9cdace"/>
+<text x="25" y="155" text-anchor="start" font-size="26" font-weight="700" fill="#142e43">定级时，看谁受损、损害有多重</text>
+<text x="277" y="207" text-anchor="middle" font-size="23" font-weight="600" fill="#41586c">一般</text>
+<text x="395" y="207" text-anchor="middle" font-size="23" font-weight="600" fill="#41586c">严重</text>
+<text x="513" y="207" text-anchor="middle" font-size="23" font-weight="600" fill="#41586c">特别严重</text>
+<text x="24" y="257" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">公民、法人等</text>
+<text x="24" y="287" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">合法权益</text>
+<rect x="221" y="226" width="112" height="76" rx="12" fill="#e5f1fb"/>
+<text x="277.0" y="272.84" text-anchor="middle" font-size="26" font-weight="700" fill="#142e43">一级</text>
+<rect x="339" y="226" width="112" height="76" rx="12" fill="#beddf4"/>
+<text x="395.0" y="272.84" text-anchor="middle" font-size="26" font-weight="700" fill="#142e43">二级</text>
+<rect x="457" y="226" width="112" height="76" rx="12" fill="#85b8e3"/>
+<text x="513.0" y="272.84" text-anchor="middle" font-size="26" font-weight="700" fill="#142e43">三级</text>
+<text x="24" y="341" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">社会秩序与</text>
+<text x="24" y="371" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">公共利益</text>
+<rect x="221" y="310" width="112" height="76" rx="12" fill="#beddf4"/>
+<text x="277.0" y="356.84" text-anchor="middle" font-size="26" font-weight="700" fill="#142e43">二级</text>
+<rect x="339" y="310" width="112" height="76" rx="12" fill="#85b8e3"/>
+<text x="395.0" y="356.84" text-anchor="middle" font-size="26" font-weight="700" fill="#142e43">三级</text>
+<rect x="457" y="310" width="112" height="76" rx="12" fill="#396bb1"/>
+<text x="513.0" y="356.84" text-anchor="middle" font-size="26" font-weight="700" fill="#ffffff">四级</text>
+<text x="24" y="440" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">国家安全</text>
+<rect x="221" y="394" width="112" height="76" rx="12" fill="#85b8e3"/>
+<text x="277.0" y="440.84" text-anchor="middle" font-size="26" font-weight="700" fill="#142e43">三级</text>
+<rect x="339" y="394" width="112" height="76" rx="12" fill="#396bb1"/>
+<text x="395.0" y="440.84" text-anchor="middle" font-size="26" font-weight="700" fill="#ffffff">四级</text>
+<rect x="457" y="394" width="112" height="76" rx="12" fill="#1e4077"/>
+<text x="513.0" y="440.84" text-anchor="middle" font-size="26" font-weight="700" fill="#ffffff">五级</text>
+<text x="24" y="530" text-anchor="start" font-size="26" font-weight="700" fill="#142e43">保护能力分五级，逐级加强</text>
+<rect x="24" y="551" width="187" height="46" rx="12" fill="#e1ebff"/>
+<text x="117.5" y="581.82" text-anchor="middle" font-size="23" font-weight="700" fill="#254da1">一 · 用户自主</text>
+<text x="239" y="583" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">鉴别身份，自主控制访问</text>
+<rect x="24" y="605" width="187" height="46" rx="12" fill="#e1ebff"/>
+<text x="117.5" y="635.82" text-anchor="middle" font-size="23" font-weight="700" fill="#254da1">二 · 系统审计</text>
+<text x="239" y="637" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">记录行为，追溯责任</text>
+<rect x="24" y="659" width="187" height="46" rx="12" fill="#e1ebff"/>
+<text x="117.5" y="689.82" text-anchor="middle" font-size="23" font-weight="700" fill="#254da1">三 · 安全标记</text>
+<text x="239" y="691" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">依标记实施强制访问控制</text>
+<rect x="24" y="713" width="187" height="46" rx="12" fill="#e1ebff"/>
+<text x="117.5" y="743.82" text-anchor="middle" font-size="23" font-weight="700" fill="#254da1">四 · 结构化</text>
+<text x="239" y="745" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">强化隔离和接口控制</text>
+<rect x="24" y="767" width="187" height="46" rx="12" fill="#e1ebff"/>
+<text x="117.5" y="797.82" text-anchor="middle" font-size="23" font-weight="700" fill="#254da1">五 · 访问验证</text>
+<text x="239" y="799" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">访问监控机制须可验证</text>
+<rect x="0" y="839" width="600" height="64" rx="0" fill="#e1ebff"/>
+<text x="300" y="880" text-anchor="middle" font-size="23" font-weight="650" fill="#254da1">例：国家安全 × 严重损害 → 四级 → 结构化保护。</text>
+</g>
+</svg>

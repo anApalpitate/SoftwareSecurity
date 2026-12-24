@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="777" viewBox="0 0 600 777" lang="zh-CN">
+<title>静态分析与动态分析</title><desc>“是否执行程序”和“是否了解内部结构”分别对应哪组分类？</desc>
+<g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect width="600" height="777" fill="#f6f8fb"/>
+<rect x="0" y="0" width="600" height="110" rx="0" fill="#142e43"/>
+<rect x="26" y="22" width="8" height="18" rx="3" fill="#f5ba62"/>
+<text x="46" y="39" text-anchor="start" font-size="20" font-weight="600" fill="#cde2eb">第 09 章    /    两种证据来源</text>
+<text x="25" y="86" text-anchor="start" font-size="33" font-weight="700" fill="#ffffff">静态分析与动态分析</text>
+<path d="M511 36 L540 21 L570 36" stroke="#95bac7" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="511" cy="36" r="6" fill="#9cdace"/>
+<circle cx="540" cy="21" r="6" fill="#f5ba62"/>
+<circle cx="570" cy="36" r="6" fill="#9cdace"/>
+<text x="300" y="154" text-anchor="middle" font-size="25" font-weight="700" fill="#142e43">是否执行被分析的程序？</text>
+<rect x="20" y="174" width="272" height="130" rx="12" fill="#f1e5f7"/>
+<text x="156" y="211" text-anchor="middle" font-size="25" font-weight="700" fill="#734084">静态分析</text>
+<text x="156" y="249" text-anchor="middle" font-size="23" font-weight="500" fill="#142e43">不运行程序</text>
+<text x="156" y="281" text-anchor="middle" font-size="23" font-weight="500" fill="#142e43">检查代码与结构</text>
+<rect x="308" y="174" width="272" height="130" rx="12" fill="#ffebca"/>
+<text x="444" y="211" text-anchor="middle" font-size="25" font-weight="700" fill="#944307">动态分析</text>
+<text x="444" y="249" text-anchor="middle" font-size="23" font-weight="500" fill="#142e43">运行程序</text>
+<text x="444" y="281" text-anchor="middle" font-size="23" font-weight="500" fill="#142e43">观察实际行为</text>
+<text x="300" y="346" text-anchor="middle" font-size="25" font-weight="700" fill="#142e43">成绩系统中能看到什么？</text>
+<rect x="20" y="366" width="272" height="130" rx="12" fill="#f1e5f7"/>
+<text x="156" y="403" text-anchor="middle" font-size="25" font-weight="700" fill="#734084">看规则</text>
+<text x="156" y="441" text-anchor="middle" font-size="23" font-weight="500" fill="#142e43">判断代码中的条件</text>
+<text x="156" y="473" text-anchor="middle" font-size="23" font-weight="500" fill="#142e43">是否符合约定</text>
+<rect x="308" y="366" width="272" height="130" rx="12" fill="#ffebca"/>
+<text x="444" y="403" text-anchor="middle" font-size="25" font-weight="700" fill="#944307">看结果</text>
+<text x="444" y="441" text-anchor="middle" font-size="23" font-weight="500" fill="#142e43">观察一次成绩查询</text>
+<text x="444" y="473" text-anchor="middle" font-size="23" font-weight="500" fill="#142e43">返回的实际记录</text>
+<text x="300" y="538" text-anchor="middle" font-size="25" font-weight="700" fill="#142e43">结论有什么边界？</text>
+<rect x="20" y="558" width="272" height="130" rx="12" fill="#f1e5f7"/>
+<text x="156" y="595" text-anchor="middle" font-size="25" font-weight="700" fill="#734084">规则与模型</text>
+<text x="156" y="633" text-anchor="middle" font-size="23" font-weight="500" fill="#142e43">报告需要复核</text>
+<text x="156" y="665" text-anchor="middle" font-size="23" font-weight="500" fill="#142e43">可能误报或漏报</text>
+<rect x="308" y="558" width="272" height="130" rx="12" fill="#ffebca"/>
+<text x="444" y="595" text-anchor="middle" font-size="25" font-weight="700" fill="#944307">环境与覆盖范围</text>
+<text x="444" y="633" text-anchor="middle" font-size="23" font-weight="500" fill="#142e43">只反映已运行情形</text>
+<text x="444" y="665" text-anchor="middle" font-size="23" font-weight="500" fill="#142e43">未覆盖的情况仍未知</text>
+<rect x="0" y="713" width="600" height="64" rx="0" fill="#f1e5f7"/>
+<text x="300" y="754" text-anchor="middle" font-size="23" font-weight="650" fill="#734084">白盒与黑盒的划分看是否使用内部结构信息。</text>
+</g>
+</svg>

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="950" viewBox="0 0 600 950" lang="zh-CN">
+<title>怎样写出能验收的要求？</title><desc>“保护学生隐私”怎样改写成一句能判定是否通过的要求？</desc>
+<g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect width="600" height="950" fill="#f6f8fb"/>
+<rect x="0" y="0" width="600" height="110" rx="0" fill="#142e43"/>
+<rect x="26" y="22" width="8" height="18" rx="3" fill="#f5ba62"/>
+<text x="46" y="39" text-anchor="start" font-size="20" font-weight="600" fill="#cde2eb">第 06 章    /    软件安全需求分析</text>
+<text x="25" y="86" text-anchor="start" font-size="33" font-weight="700" fill="#ffffff">怎样写出能验收的要求？</text>
+<path d="M511 36 L540 21 L570 36" stroke="#95bac7" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="511" cy="36" r="6" fill="#9cdace"/>
+<circle cx="540" cy="21" r="6" fill="#f5ba62"/>
+<circle cx="570" cy="36" r="6" fill="#9cdace"/>
+<path d="M40 110 V784" stroke="#254da1" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40 154 H73" stroke="#254da1" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="40" cy="154" r="10" fill="#254da1"/>
+<circle cx="40" cy="154" r="4" fill="#ffffff"/>
+<rect x="72" y="126" width="506" height="114" rx="12" fill="#ffffff"/>
+<rect x="72" y="126" width="7" height="114" rx="3" fill="#254da1"/>
+<text x="94" y="159" text-anchor="start" font-size="26" font-weight="700" fill="#254da1">需求分析</text>
+<path d="M105 174 v44 q0 4 5 4 h14 M105 188 h19" stroke="#cad9e3" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="138" y="196" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">明确业务、环境与风险</text>
+<text x="138" y="230" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">写清保护对象、限制条件和验收依据</text>
+<path d="M40 280 H73" stroke="#254da1" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="40" cy="280" r="10" fill="#254da1"/>
+<circle cx="40" cy="280" r="4" fill="#ffffff"/>
+<rect x="72" y="252" width="506" height="114" rx="12" fill="#ffffff"/>
+<rect x="72" y="252" width="7" height="114" rx="3" fill="#254da1"/>
+<text x="94" y="285" text-anchor="start" font-size="26" font-weight="700" fill="#254da1">遵从性</text>
+<path d="M105 300 v44 q0 4 5 4 h14 M105 314 h19" stroke="#cad9e3" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="138" y="322" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">外部有法规标准，内部有组织政策</text>
+<text x="138" y="356" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">把抽象要求转成业务规则</text>
+<path d="M40 406 H73" stroke="#254da1" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="40" cy="406" r="10" fill="#254da1"/>
+<circle cx="40" cy="406" r="4" fill="#ffffff"/>
+<rect x="72" y="378" width="506" height="114" rx="12" fill="#ffffff"/>
+<rect x="72" y="378" width="7" height="114" rx="3" fill="#254da1"/>
+<text x="94" y="411" text-anchor="start" font-size="26" font-weight="700" fill="#254da1">等级保护</text>
+<path d="M105 426 v44 q0 4 5 4 h14 M105 440 h19" stroke="#cad9e3" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="138" y="448" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">受损客体与程度决定保护需求</text>
+<text x="138" y="482" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">能力级别描述具体保护措施</text>
+<path d="M40 532 H73" stroke="#254da1" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="40" cy="532" r="10" fill="#254da1"/>
+<circle cx="40" cy="532" r="4" fill="#ffffff"/>
+<rect x="72" y="504" width="506" height="114" rx="12" fill="#ffffff"/>
+<rect x="72" y="504" width="7" height="114" rx="3" fill="#254da1"/>
+<text x="94" y="537" text-anchor="start" font-size="26" font-weight="700" fill="#254da1">需求获取</text>
+<path d="M105 552 v44 q0 4 5 4 h14 M105 566 h19" stroke="#cad9e3" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="138" y="574" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">业务方说目标，用户描述使用场景</text>
+<text x="138" y="608" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">分析人员细化，运维和安全人员核对</text>
+<path d="M40 658 H73" stroke="#254da1" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="40" cy="658" r="10" fill="#254da1"/>
+<circle cx="40" cy="658" r="4" fill="#ffffff"/>
+<rect x="72" y="630" width="506" height="114" rx="12" fill="#ffffff"/>
+<rect x="72" y="630" width="7" height="114" rx="3" fill="#254da1"/>
+<text x="94" y="663" text-anchor="start" font-size="26" font-weight="700" fill="#254da1">数据保护</text>
+<path d="M105 678 v44 q0 4 5 4 h14 M105 692 h19" stroke="#cad9e3" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="138" y="700" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">按重要性分配保护强度</text>
+<text x="138" y="734" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">从创建、使用、传输到归档与清理</text>
+<path d="M40 784 H73" stroke="#254da1" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="40" cy="784" r="10" fill="#254da1"/>
+<circle cx="40" cy="784" r="4" fill="#ffffff"/>
+<rect x="72" y="756" width="506" height="114" rx="12" fill="#ffffff"/>
+<rect x="72" y="756" width="7" height="114" rx="3" fill="#254da1"/>
+<text x="94" y="789" text-anchor="start" font-size="26" font-weight="700" fill="#254da1">两种矩阵</text>
+<path d="M105 804 v44 q0 4 5 4 h14 M105 818 h19" stroke="#cad9e3" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="138" y="826" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">主客体矩阵：谁能对什么做什么</text>
+<text x="138" y="860" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">跟踪矩阵：哪里实现，如何验收</text>
+<rect x="0" y="886" width="600" height="64" rx="0" fill="#e1ebff"/>
+<text x="300" y="927" text-anchor="middle" font-size="21.4" font-weight="650" fill="#254da1">“保护学生隐私”怎样改写成一句能判定是否通过的要求？</text>
+</g>
+</svg>

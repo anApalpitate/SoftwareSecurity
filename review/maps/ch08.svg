@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="698" viewBox="0 0 600 698" lang="zh-CN">
+<title>怎样把约束落实到程序？</title><desc>成绩字段是整数，能否据此认定数值有效、提交人有权限？</desc>
+<g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect width="600" height="698" fill="#f6f8fb"/>
+<rect x="0" y="0" width="600" height="110" rx="0" fill="#142e43"/>
+<rect x="26" y="22" width="8" height="18" rx="3" fill="#f5ba62"/>
+<text x="46" y="39" text-anchor="start" font-size="20" font-weight="600" fill="#cde2eb">第 08 章    /    软件安全编码</text>
+<text x="25" y="86" text-anchor="start" font-size="33" font-weight="700" fill="#ffffff">怎样把约束落实到程序？</text>
+<path d="M511 36 L540 21 L570 36" stroke="#95bac7" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="511" cy="36" r="6" fill="#9cdace"/>
+<circle cx="540" cy="21" r="6" fill="#f5ba62"/>
+<circle cx="570" cy="36" r="6" fill="#9cdace"/>
+<path d="M40 110 V532" stroke="#254da1" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40 154 H73" stroke="#254da1" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="40" cy="154" r="10" fill="#254da1"/>
+<circle cx="40" cy="154" r="4" fill="#ffffff"/>
+<rect x="72" y="126" width="506" height="114" rx="12" fill="#ffffff"/>
+<rect x="72" y="126" width="7" height="114" rx="3" fill="#254da1"/>
+<text x="94" y="159" text-anchor="start" font-size="26" font-weight="700" fill="#254da1">交付过程</text>
+<path d="M105 174 v44 q0 4 5 4 h14 M105 188 h19" stroke="#cad9e3" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="138" y="196" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">选择语言，管理版本，检查代码</text>
+<text x="138" y="230" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">安全编译还要核对环境与构建选项</text>
+<path d="M40 280 H73" stroke="#254da1" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="40" cy="280" r="10" fill="#254da1"/>
+<circle cx="40" cy="280" r="4" fill="#ffffff"/>
+<rect x="72" y="252" width="506" height="114" rx="12" fill="#ffffff"/>
+<rect x="72" y="252" width="7" height="114" rx="3" fill="#254da1"/>
+<text x="94" y="285" text-anchor="start" font-size="26" font-weight="700" fill="#254da1">类型和容量</text>
+<path d="M105 300 v44 q0 4 5 4 h14 M105 314 h19" stroke="#cad9e3" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="138" y="322" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">类型约束操作，容量限制写入量</text>
+<text x="138" y="356" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">存放 C 字符串还要给结束符留空间</text>
+<path d="M40 406 H73" stroke="#254da1" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="40" cy="406" r="10" fill="#254da1"/>
+<circle cx="40" cy="406" r="4" fill="#ffffff"/>
+<rect x="72" y="378" width="506" height="114" rx="12" fill="#ffffff"/>
+<rect x="72" y="378" width="7" height="114" rx="3" fill="#254da1"/>
+<text x="94" y="411" text-anchor="start" font-size="26" font-weight="700" fill="#254da1">输入验证</text>
+<path d="M105 426 v44 q0 4 5 4 h14 M105 440 h19" stroke="#cad9e3" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="138" y="448" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">格式合规、数值合理、操作获准</text>
+<text x="138" y="482" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">三项分别检查，默认拒绝未授权操作</text>
+<path d="M40 532 H73" stroke="#254da1" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="40" cy="532" r="10" fill="#254da1"/>
+<circle cx="40" cy="532" r="4" fill="#ffffff"/>
+<rect x="72" y="504" width="506" height="114" rx="12" fill="#ffffff"/>
+<rect x="72" y="504" width="7" height="114" rx="3" fill="#254da1"/>
+<text x="94" y="537" text-anchor="start" font-size="26" font-weight="700" fill="#254da1">经典沙箱</text>
+<path d="M105 552 v44 q0 4 5 4 h14 M105 566 h19" stroke="#cad9e3" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="138" y="574" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">语言层约束类型，字节码层验证规则</text>
+<text x="138" y="608" text-anchor="start" font-size="23" font-weight="500" fill="#142e43">应用层按策略限制资源访问</text>
+<rect x="0" y="634" width="600" height="64" rx="0" fill="#e1ebff"/>
+<text x="300" y="675" text-anchor="middle" font-size="21.4" font-weight="650" fill="#254da1">成绩字段是整数，能否据此认定数值有效、提交人有权限？</text>
+</g>
+</svg>
