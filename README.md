@@ -57,7 +57,7 @@ PDF 页从封面起算，比教材正文页码多 12。若阅读器未自动跳�
 
 ## 维护
 
-- 讲义和自测卷的 Markdown 合集由分章原题、答案生成。修改分章资料后运行 `python3 scripts/build_markdown.py`，再运行 `python3 scripts/check_links.py`。勾选进度请保存在分章题单中。
+- 讲义和自测卷的 Markdown 合集由分章原题、答案生成。修改分章资料后运行 `python3 scripts/build_markdown.py`，再运行 `python3 scripts/check_links.py`。重新生成时会按章号和题号保留讲义中的勾选。讲义与分章题单各自记录进度。
 - `source/` 保存考试范围和教材 PDF。换设备后克隆私有仓库，或在已有副本中运行 `git pull`，即可同步教材。保留原文件名和目录结构，方便从知识点跳转到教材页。
 - `review/chapters/` 每章一份 Markdown。修改题干时保留教材题号和分组标题，更新选题范围时同步修改本页目录。
 - `output/pdf/` 保存打印版。在 macOS 上安装 Google Chrome 后，运行 `python3 scripts/print_review.py` 从章节文件重新生成空白自测卷。勾选进度只保留在 Markdown 中。
