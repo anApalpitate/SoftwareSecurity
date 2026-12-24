@@ -19,8 +19,8 @@ def intro(title, other, hint):
 
 
 def build():
-    guide = intro(GUIDE, TEST, '先读题干，试着说出关键词，再对照答案。每题下方可回查知识点、关联题和教材书页。')
-    test = intro(TEST, GUIDE, '先闭卷口述，再点「核对」查看该题答案。要记录进度，请在分章题单中勾选。')
+    guide = intro(GUIDE, TEST, '先看题干，口述答案。点「查看答案」展开本题的答案和相关知识点，再点一次收起。请在 GitHub 或支持折叠的 Markdown 预览中阅读。')
+    test = intro(TEST, GUIDE, '先闭卷口述，再点「核对」跳到讲义对应题目，点「查看答案」展开。要记录进度，请在分章题单中勾选。')
     for day, numbers in DAYS.items():
         count = 0
         for n in numbers:
@@ -44,8 +44,11 @@ def build():
                 links = links.replace('../knowledge/', 'knowledge/')
                 links = re.sub(r'\]\((ch\d+)\.md#(q\d+)\)', r'](#\1-\2)', links)
                 text = re.split(r'^## ', text, flags=re.M)[0].strip()
-                guide.extend([f'### {n}-{num}　{question} <a id="{key}"></a>', text,
-                              f'{links} · [回到自测]({TEST}#{key}) · 教材 § {ref}'])
+                guide.extend([f'### {n}-{num}　{question} <a id="{key}"></a>',
+                              '<details>\n<summary>查看答案</summary>',
+                              text,
+                              f'{links} · [回到自测]({TEST}#{key}) · 教材 § {ref}',
+                              '</details>'])
                 test.append(f'<a id="{key}"></a>**{num}.** {question}　[核对]({GUIDE}#{key})')
         end = f'**{day}到这里结束，共 {count} 题。**'
         guide.append(f'---\n\n{end} [开始今天的自测]({TEST}#ch{numbers[0]:02}) · [回到目录](#目录)')
