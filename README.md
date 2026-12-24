@@ -22,9 +22,8 @@
 
 [讲义开头的进度表](review/期末复习讲义.md#复习进度)按题统计。答全后把题前的 `[ ]` 勾成 `[x]`，取消勾选即可扣回。总完成率按全部题目计算，分章题单的勾选独立保存。
 
-- 在 GitHub 上编辑讲义并提交到 `main` 后，GitHub Actions 会自动核算，数值有变化时才提交更新。稍后刷新页面即可查看。
-- 在 macOS 上，从项目根目录运行 `python3 scripts/watch_progress.py`，本次登录期间每次保存讲义都会刷新统计。注销后需重新启用。运行 `python3 scripts/watch_progress.py --stop` 可提前停止。此功能只更新本地文件。
-- 在其他环境中可用 `python3 scripts/progress.py` 单次刷新。跨设备继续复习前，先同步仓库的最新提交。
+- 本地保存勾选后，如需立即查看统计，在项目根目录运行 `python3 scripts/progress.py`。脚本刷新一次进度表后即退出。
+- 将讲义改动推送到 `main` 后，GitHub Actions 会自动核算，数值有变化时才提交更新。跨设备继续复习前，先同步仓库的最新提交。
 
 ## 从题目回查概念
 
