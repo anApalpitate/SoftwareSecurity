@@ -1,188 +1,161 @@
-"""从复习计划、逐题答案和速记生成 A4 讲义。使用与自测卷相同的 Chrome。"""
+"""根据分章 Markdown 导出可打印讲义。需要 markdown-it-py、PyMuPDF 和 Chrome 或 Edge。"""
 from html import escape
+import os
 from pathlib import Path
 import re
+from shutil import which
 import subprocess
-from functools import lru_cache
 from tempfile import TemporaryDirectory
 
-from print_review import CHROME, ROOT
+import fitz
+from markdown_it import MarkdownIt
+from build_markdown import ROOT, DAYS, PDF, load, require
 
-REVIEW = ROOT / "review"
-OUT = ROOT / "output/pdf/软件安全技术-期末复习讲义.pdf"
+OUT = ROOT / 'output/pdf' / PDF
+# 较长的对照表或题组另起一页，题干和答案保持在同一页。
+PAGE_BREAKS = {'ch01-q6', 'ch02-q4', 'ch05-q10', 'ch06-q2', 'ch06-q7',
+               'ch06-q14', 'ch07-q3', 'ch07-q12', 'ch08-q8', 'ch12-q2'}
+MD = MarkdownIt('commonmark', {'html': False}).enable('table')
 CSS = """
-@page { size: A4; margin:0 }
-* { box-sizing:border-box; -webkit-print-color-adjust:exact }
-body { margin:0; color:#1e3345; font-family:'PingFang SC','Microsoft YaHei',sans-serif }
-code {font: .95em Consolas, monospace; color:#124d59; overflow-wrap:anywhere}
-td:has(code) {text-align:left; width:52%}
-article { height:296mm; padding:14mm 16mm 11mm; display:flex;flex-direction:column }
-article + article { break-before:page }
-header,footer { display:flex; align-items:center; justify-content:space-between;
-font-size:9.5pt; font-weight:500; color:#37626b }
-header { border-bottom:1.6pt solid #0a756c; padding-bottom:2.6mm }
-footer { border-top:.6pt solid #aac8c8; padding-top:2.4mm;margin-top:4mm }
-h1 { font-size:20pt; line-height:1.35; margin:3.3mm 0; color:#13374b; letter-spacing:.5pt }
-main { flex:1; display:flex; flex-direction:column; justify-content:space-between; min-height:0 }
-section {flex:none; padding:.47em 0; border-top:.55pt solid #d8e5e5}
-section:first-child {border:0;padding-top:0}
-h2 {margin:0; line-height:1.45; font-size:1.09em; color:#075f5a}
-small {font-size:9pt; font-weight:400; color:#516978; float:right; margin-top:.13em}
-p,aside {line-height:1.52; margin:.3em 0 0; text-align:justify; overflow-wrap:anywhere}
-strong {color:#133f50; font-weight:650}
-b {font-family:Arial; font-size:.98em; color:#0c746c; margin-right:.7em}
-aside {background:#edf6f4; padding:.42em .72em; font-size:.92em; color:#295855}
-table {border-collapse:collapse; width:100%; font-size:.95em;margin:.32em 0}
-th,td { text-align:left; padding:.27em .55em; line-height:1.45;vertical-align:top}
-th {background:#dceeea; color:#145c55; font-weight:600}
-td {border-bottom:.5pt solid #d4e4e4}
-tr:nth-child(odd) td {background:#f5f8f8}
-td:first-child {font-weight:500; color:#224859; min-width:7em}
-.two td:first-child {width:25%}
-.three td:first-child {width:21%}
-.four td:first-child {min-width:5em}
-.quick .three,.quick .four {table-layout:fixed}
-a {color:#09645f;text-decoration:underline;font-family:Arial,'PingFang SC','Microsoft YaHei',sans-serif}
-.point {padding-left:1em;text-indent:-1em}
-.plan section {padding:.9em 0}
-.plan h2 {font-size:1.18em}
-.plan h1 {font-size:25pt;margin:6mm 0 3mm}
-.plan main>p {padding:2.5mm 4mm 3mm; background:#e7f4f1; margin:0 0 3mm}
-.quick h2 {font-size:1.12em}
-.quick small {display:block; float:none; margin:.17em 0 .35em}
+@page {size:A4; margin:0}
+* {box-sizing:border-box; -webkit-print-color-adjust:exact}
+body {margin:0; color:#19334a; font-family:'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif}
+article {height:296mm; padding:13mm 16mm 11mm; display:flex; flex-direction:column}
+article + article {break-before:page}
+header,footer {font-size:9pt; color:#456575; display:flex; justify-content:space-between}
+header {padding-bottom:2.5mm; border-bottom:1.5pt solid #146b65}
+footer {padding-top:2mm; border-top:.7pt solid #a4c2c3; margin-top:3mm}
+main {flex:1; min-height:0; line-height:1.55; font-size:11.5pt}
+h1 {font-size:19pt; line-height:1.3; margin:3mm 0 4mm}
+h2 {font-size:1.12em; color:#0d655f; margin:.85em 0 .35em; border-top:1px solid #bbd4d3; padding-top:.6em}
+p,ul,ol {margin:.32em 0}
+ul,ol {padding-left:1.5em}
+strong {color:#153d50}
+small {float:right; font-size:.76em; color:#805317}
+a {color:#096962; text-decoration:none}
+blockquote {margin:.32em 0; font-size:.9em; color:#476875; border-left:2pt solid #b4d5cd; padding-left:.7em}
+aside {background:#e7f4f1; padding:.36em .8em; margin:.45em 0; color:#144f4d}
+aside p {margin:.16em 0}
+.hint {background:#f4f6f9; color:#355571; font-size:.93em}
+.prompt {font-weight:600; margin-bottom:.6em}
+table {width:100%; border-collapse:collapse; font-size:.93em; margin:.45em 0; line-height:1.44}
+td,th {padding:.26em .5em; text-align:left; vertical-align:top; border-bottom:.5pt solid #d9e7e5}
+th {background:#deefec; color:#145952}
+tr:nth-child(odd) td {background:#f4f8f8}
+td:first-child {min-width:6.5em; color:#21505c}
+td:has(code) {width:53%}
+code {font:.94em Consolas,monospace; overflow-wrap:anywhere; color:#124c58}
+.contents h2 {margin-top:1.15em}
+.contents p {margin:.6em 0}
+.contents span {float:right; font-size:.91em; color:#456575}
+.contents a {font-weight:600}
 """
 
-
-@lru_cache(maxsize=None)
-def knowledge_targets():
-    """速记页的知识点在讲义内指向该主题第一道题。"""
-    targets = {}
-    for path in (REVIEW / 'knowledge').glob('ch*.md'):
-        for section in re.split(r'^## ', path.read_text(encoding='utf-8'), flags=re.M)[1:]:
-            heading, body = section.split('\n', 1)
-            first = re.search(r'answers/(ch\d+)\.md#(q\d+)', body)
-            if first:
-                targets[f'knowledge/{path.name}#{heading}'] = f'{first[1]}-{first[2]}'
-    return targets
-
-
-def pdf_link(match):
-    """只输出讲义内可用的目标。独立阅读 PDF 时无需访问本地 Markdown。"""
-    label, url = match.groups()
-    if url.startswith('https://'):
-        return f'<a href="{url}">{label}</a>'
-    chapter = re.fullmatch(r'answers/ch(\d+)\.md', url)
-    reference = re.match(r'第 (\d+) 章 (\d+)', label)
-    if chapter:
-        dest = f'ch{chapter[1]}-q1'
-    elif reference:
-        dest = f'ch{int(reference[1]):02}-q{reference[2]}'
-    elif url == '考前速记.md':
-        dest = 'quick'
-    elif url in knowledge_targets():
-        dest = knowledge_targets()[url]
-    else:
-        return label
-    return f'<a href="#{dest}">{label}</a>'
+def browser():
+    if os.environ.get('CHROME'):
+        return os.environ['CHROME']
+    paths = [Path(os.environ[root]) / app
+             for root in ('ProgramFiles', 'ProgramFiles(x86)', 'LOCALAPPDATA') if root in os.environ
+             for app in ('Google/Chrome/Application/chrome.exe', 'Microsoft/Edge/Application/msedge.exe')]
+    paths.append(Path('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'))
+    for path in paths:
+        if path.is_file():
+            return str(path)
+    for name in ('google-chrome', 'chromium', 'microsoft-edge'):
+        if which(name):
+            return which(name)
+    raise RuntimeError('请用 CHROME 环境变量指定浏览器可执行文件')
 
 
-def inline(s):
-    if '`' in s:
-        return ''.join(f'<code>{escape(part)}</code>' if i % 2 else inline(part)
-                       for i, part in enumerate(s.split('`')))
-    s = escape(s)
-    s = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', s)
-    return re.sub(r'\[(.*?)\]\((.*?)\)', pdf_link, s)
+def render(s):
+    # PDF 独立阅读，保留公开资料链接和书页数字，不写入机器路径。
+    s = re.sub(r'\[([^\]\n]+)\]\((?:\.\./source/|#ch)[^)]+\)', r'\1', s)
+    return MD.render(s)
 
 
-def block(s):
-    if s.startswith('|'):
-        rows = [[c.replace(r'\|', '|') for c in re.split(r'(?<!\\)\|', line.strip('|'))]
-                for line in s.splitlines()]
-        size = {2:'two', 3:'three', 4:'four'}[len(rows[0])]
-        result = [f'<table class="{size}">']
-        for j, row in enumerate(rows):
-            if j == 1:
-                continue
-            tag = 'td' if j else 'th'
-            result.append('<tr>'+''.join(f'<{tag}>{inline(c.strip())}</{tag}>' for c in row)+'</tr>')
-        return ''.join(result)+'</table>'
-    if s.startswith('> '):
-        return f'<aside>{inline(s[2:])}</aside>'
-    if s.startswith('- '):
-        return ''.join(f'<p class="point">•　{inline(l[2:])}</p>' for l in s.splitlines())
-    return f'<p>{inline(s)}</p>'
+def question(q):
+    title = q.heading.rstrip(' ⭐🔥📌')
+    tag = ' · '.join(s.replace('Fall', ' 秋') for s in q.exams) or ('补充' if q.extra else '')
+    # 本题下方直接给出填好的同一张表。
+    prompt = q.prompt.split('\n\n|', 1)[0] if q.key == 'ch08-q8' else q.prompt
+    html = (f'<section id="{q.key}"><h2><small>{tag}</small>{escape(title)}</h2>'
+            f'<div class="prompt">{render(prompt)}</div>{render(q.answer)}')
+    if q.analysis:
+        html += f'<aside class="hint">{render("**答题分析**　" + q.analysis)}</aside>'
+    return html + '</section>'
 
 
-def sections(content, kind, chapter=''):
-    parts = re.split(r'^## ' if kind=='plan' else r'^### ',content,flags=re.M)
-    out = [block(s) for s in parts[0].strip().split('\n\n') if s]
-    for part in parts[1:]:
-        head,*paras = part.strip().split('\n\n')
-        name,_,ref=head.partition('｜')
-        name=re.sub(r'^(\d+)\. ',lambda m:f'<b>{int(m[1]):02}</b>',escape(name))
-        anchor = ''
-        if kind == 'answer':
-            meta = re.fullmatch(r'(.+?) <a id="(q\d+)"></a>',ref)
-            rel = re.search(r'\(ch(\d+)\.md#q(\d+)\)$',paras[0])
-            if not meta or not rel:
-                raise ValueError(f'{chapter} 缺少题号或关联链接 {head}')
-            paras.pop(0)
-            anchor = f' id="{chapter}-{meta[2]}"'
-            ref = '§ ' + escape(meta[1]).replace(' · ','　书页 ')
-            ref += f'　<a href="#ch{rel[1]}-q{rel[2]}">关联 {int(rel[1])}-{rel[2]}</a>'
-        else:
-            ref = inline(ref)
-        note=f'<small>{ref}</small>' if ref else ''
-        h = note+name if kind=='answer' else name+note
-        out.append(f'<section{anchor}><h2>{h}</h2>'+''.join(block(p) for p in paras)+'</section>')
-    return ''.join(out)
+def pages():
+    chapters = load()
+    output = []
+    toc = ['<aside>45 个知识点　 /　90 道习题　 /　17 道往年回忆题　 /　5 道补充练习</aside>',
+           '<p>先读浅绿色的核心知识，再遮住参考答案口述。题旁年份表示往年回忆，重复题只计一次。点击章名跳转，点击页眉返回目录。</p>']
+    for day, name, ns in DAYS:
+        count = sum(len(chapters[n].questions) for n in ns)
+        toc.append(f'<h2>{day}　{name}　·　{count} 题</h2>')
+        for n in ns:
+            c = chapters[n]
+            first = len(output) + 2
+            for t in c.topics:
+                body = f'<aside>{render(t.core)}</aside>' + render(t.explain)
+                for q in t.questions:
+                    if q.key in PAGE_BREAKS:
+                        output.append((c.title, t.title, body))
+                        body = ''
+                    body += question(q)
+                output.append((c.title, t.title + ('　·　续' if body.startswith('<section') else ''), body))
+            toc.append(f'<p><span>{len(c.questions)} 题　　{first:02} – {len(output)+1:02} 页</span>'
+                       f'<a href="#p{first}">{escape(c.title)}</a></p>')
+    toc.append(f'<h2><a href="#p{len(output)+2}">考前冲刺　·　易混辨析与必背清单</a></h2>')
+    for part, group in enumerate((list(chapters.values())[:5], list(chapters.values())[5:]), 1):
+        body = ''.join(f'<h2>{c.title}</h2>{render(c.contrast)}<aside>{render(c.recap)}</aside>' for c in group)
+        output.append(('考前冲刺', f'易混辨析与必背清单　{part} / 2', body))
+    return [('三天复习目录','软件安全技术 · 期末复习讲义', ''.join(toc)), *output]
 
 
-def build():
-    plan=(REVIEW/'三天复习计划.md').read_text(encoding='utf-8').split('\n\n',1)[1]
-    pages=[('plan','学习安排','三天复习计划',sections(plan,'plan'),'空白自测卷　 /　第一天 1–4 页　第二天 5–7 页　第三天 8–10 页')]
-    for path in [*sorted((REVIEW/'answers').glob('ch*.md')), REVIEW/'考前速记.md']:
-        quick=path.name=='考前速记.md'
-        kind='quick' if quick else 'answer'
-        head,*groups=re.split(r'^## ',path.read_text(encoding='utf-8'),flags=re.M)
-        label='考前速记' if quick else head.splitlines()[0][2:].split(' · ')[0]
-        if not quick:
-            ids=[int(x) for x in re.findall(r'^### (\d+)\.',path.read_text(encoding='utf-8'),re.M)]
-            original=(REVIEW/'chapters'/path.name).read_text(encoding='utf-8')
-            if ids!=[int(x) for x in re.findall(r'^- \[[ xX]\] \*\*(\d+)\.',original,re.M)]:
-                raise ValueError(f'{path} 的题号与题单不一致')
-        for i,g in enumerate(groups,1):
-            title,body=g.strip().split('\n',1)
-            footer='用题号回到原题。先回忆，再展开答案。' if quick else '题号沿用章末习题　 /　教材 PDF 页码 = 书页 + 12'
-            pages.append((kind,label+f'　 {i} / {len(groups)}',title,sections(body,kind,path.stem),footer))
-    html=['<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>软件安全技术 · 期末复习讲义</title>',f'<style>{CSS}</style><body>']
-    for n,(kind,label,h,body,foot) in enumerate(pages,1):
-        anchor = ' id="start"' if n == 1 else (' id="quick"' if kind=='quick' and pages[n-2][0]!='quick' else '')
-        home = '软件安全技术　 /　期末复习讲义'
-        if n != 1:
-            home = f'<a href="#start">{home}</a>'
-        html.append(f"""<article class="{kind}"{anchor}><header><span>{home}</span><span>{label}</span></header>
-          <h1>{h}</h1><main>{body}</main><footer><span>{foot}</span><span>{n:02}　/　{len(pages):02}</span></footer></article>""")
+def build(items):
+    html = ['<!doctype html><html lang="zh-CN"><meta charset="utf-8">',
+            f'<title>软件安全技术 · 期末复习讲义</title><style>{CSS}</style><body>']
+    for i, (label, title, body) in enumerate(items, 1):
+        html.append(f'''<article id="p{i}" class="{"contents" if i == 1 else ""}">
+        <header><a href="#p1">软件安全技术　 /　复习目录</a><span>{escape(label)}</span></header>
+        <h1>{escape(title)}</h1><main>{body}</main>
+        <footer><span>题号沿用教材　 /　教材 PDF 页码为书页加 12</span><span>{i:02}　/　{len(items):02}</span></footer></article>''')
     html.append("""<script>
     for (const el of document.querySelectorAll('main')) {
-      let size=11.75;
-      el.style.fontSize=size+'pt';
-      while(el.scrollHeight>el.clientHeight && size>9) {
-        size-=0.125;
-        el.style.fontSize=size+'pt';
-      }
-      if (el.scrollHeight>el.clientHeight) el.nextElementSibling.innerText='排版超限';
+      let size = 11.75;
+      do {
+        el.style.fontSize = size + 'pt';
+        size -= 0.125;
+      } while (el.scrollHeight > el.clientHeight && size >= 9);
+      if (el.scrollHeight > el.clientHeight || el.scrollWidth > el.clientWidth)
+        el.nextElementSibling.innerText = 'OVERFLOW ' + el.parentElement.id;
     }
     </script></body></html>""")
     return ''.join(html)
 
 
-if __name__=='__main__':
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    with TemporaryDirectory() as tmp:
-        src=Path(tmp)/'guide.html'
-        src.write_text(build(),encoding='utf-8')
-        subprocess.run([CHROME, '--headless','--no-first-run','--disable-background-networking',
-                        f'--user-data-dir={tmp}/profile','--no-pdf-header-footer',
-                        f'--print-to-pdf={OUT}',src.as_uri()],check=True,timeout=60)
+def main():
+    items = pages()
+    OUT.parent.mkdir(exist_ok=True, parents=True)
+    with TemporaryDirectory(dir=OUT.parent) as tmp:
+        src, export = Path(tmp)/'guide.html', Path(tmp)/'guide.pdf'
+        src.write_text(build(items), encoding='utf-8')
+        subprocess.run([browser(), '--headless', '--no-first-run', '--disable-background-networking',
+                        f'--user-data-dir={tmp}/profile', '--no-pdf-header-footer',
+                        f'--print-to-pdf={export}', src.as_uri()], check=True, timeout=90)
+        with fitz.open(export) as doc:
+            errors = [p.number+1 for p in doc if 'OVERFLOW' in p.get_text()]
+            require(not errors, f'页面超限，请调整分页 {errors}')
+            require(len(doc) == len(items), f'意外分页，期望 {len(items)} 页，实际 {len(doc)} 页')
+            for p in doc:
+                require(f'{p.number+1:02}　/　{len(doc):02}' in p.get_text(), f'页脚错误 {p.number+1}')
+                for link in p.get_links():
+                    if 'uri' in link:
+                        require(link['uri'].startswith('https://'), '打印讲义包含本地链接')
+        export.replace(OUT)
+    print(f'{OUT.name}　{len(items)} 页')
+
+
+if __name__ == '__main__':
+    main()

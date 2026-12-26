@@ -1,11 +1,7 @@
 """图解内容与阅读入口。章图按知识库二级标题的顺序逐项对应。"""
-import re
 from pathlib import Path
 
 REVIEW = Path(__file__).resolve().parents[1] / 'review'
-ATLAS = '知识图册.md'
-DAYS = {'第一天': (1, 2, 3, 5), '第二天': (6, 7, 8), '第三天': (9, 12, 14)}
-
 # 中心问题、闭卷提示、各分支（两条叶子说明）
 MAPS = {
     1: ('软件安全要保护什么？', '系统一直可用，却公开了全班成绩。哪项属性受损？', [
@@ -65,139 +61,14 @@ MAPS = {
         ('保护目标', '版权技术保护\n防盗版、剽窃和泄露', '软件保护还要防止\n感染、篡改和非法执行')])
 }
 
-# 图号、主章节、重点图标题、复述提示、自测题号。题号同时用于定位教材知识点。
+# 图号、标题和复述提示。
 SPECIAL = {
-    'overview': (0, '全书总览 · 四个问题串起十章', '从中心任选一个问题，沿同色分支向外读，再按从上到下的顺序串讲各章。', [(1,8),(5,5),(6,14),(14,4)]),
-    'fault': (2, '缺陷、失效与漏洞的关系', '程序中有缺陷却一直工作正常，这和存在安全风险矛盾吗？', [(2,1),(2,2)]),
-    'model': (5, '开发模型与安全开发生命周期', '先说项目最需要解决的问题，再说明安全活动应该安排在何时。', [(5,3),(5,5),(5,6)]),
-    'grades': (6, '学生可以查分，为什么不能改分？', '只核对学号能保证权限正确吗？从需求一路讲到验收，第三天再复述最后一步。', [(6,14),(7,8),(8,4),(9,5),(9,6)]),
-    'levels': (6, '等级保护 · 定级与能力', '遮住表格，判断“严重危害国家安全”对应哪一级，再说出该级的能力名称。', [(6,6),(6,7),(6,8)]),
-    'roles': (7, '最小授权与权限分离', '限制教师只改自己课程的成绩，能否阻止教师独自批准更正？', [(7,6),(7,7)]),
-    'analysis': (9, '静态分析与动态分析', '“是否执行程序”和“是否了解内部结构”分别对应哪组分类？', [(9,7)]),
-    'types': (12, '六类恶意代码的概念辨析', '先说每个名称强调的特征，再解释为什么一件事可以涉及多种类型。', [(12,2),(12,3),(12,4),(12,5)])
+    'overview': ('全书总览 · 四个问题串起十章', '从中心任选一个问题，沿同色分支向外读，再按从上到下的顺序串讲各章。'),
+    'fault': ('缺陷、失效与漏洞的关系', '程序中有缺陷却一直工作正常，这和存在安全风险矛盾吗？'),
+    'model': ('开发模型与安全开发生命周期', '先说项目最需要解决的问题，再说明安全活动应该安排在何时。'),
+    'grades': ('学生可以查分，为什么不能改分？', '只核对学号能保证权限正确吗？从需求一路讲到验收，第三天再复述最后一步。'),
+    'levels': ('等级保护 · 定级与能力', '遮住表格，判断“严重危害国家安全”对应哪一级，再说出该级的能力名称。'),
+    'roles': ('最小授权与权限分离', '限制教师只改自己课程的成绩，能否阻止教师独自批准更正？'),
+    'analysis': ('静态分析与动态分析', '“是否执行程序”和“是否了解内部结构”分别对应哪组分类？'),
+    'types': ('六类恶意代码的概念辨析', '先说每个名称强调的特征，再解释为什么一件事可以涉及多种类型。')
 }
-
-
-def keys(n):
-    return ([f'ch{n:02}'] if n else []) + [key for key, (ch, *_) in SPECIAL.items() if ch == n]
-
-
-def atlas_heading(key):
-    if key not in SPECIAL:
-        return (REVIEW/'knowledge'/f'{key}.md').read_text(encoding='utf-8').splitlines()[0][2:]
-    return {
-        'overview':'导读 · 十章之间的联系',
-        'fault':'今日重点 · 如何判断一个 Bug 是否危及安全？',
-        'model':'按需查阅 · 过程模型与安全活动',
-        'grades':'今日重点 · 从需求到验收',
-        'levels':'按需查阅 · 等保后果矩阵',
-        'roles':'按需查阅 · 谁能独自办完成绩更正？',
-        'analysis':'按需查阅 · 两种分析方法的证据边界',
-        'types':'今日重点 · 按特征比较三组概念'
-    }[key]
-
-
-def label(key):
-    if key in SPECIAL:
-        return SPECIAL[key][1]
-    return atlas_heading(key) + ' · 横向思维导图'
-
-
-def topics(n):
-    """读取知识库中的小节和对应题号，避免另存一份索引。"""
-    name = f'ch{n:02}'
-    content = (REVIEW/'knowledge'/f'{name}.md').read_text(encoding='utf-8')
-    refs = re.findall(r'^## (.+)\n\n(教材 § .+)$', content, re.M)
-    if len(refs) != len(MAPS[n][2]):
-        raise ValueError(f'{name} 章图分支与知识点数量不符')
-    return [(heading, [int(x) for x in re.findall(rf'answers/{name}\.md#q(\d+)', line)])
-            for heading, line in refs]
-
-
-def image(key, base=''):
-    return f'![{label(key)}]({base}maps/{key}.svg)'
-
-
-def recall(key, base=''):
-    if key != 'overview' and key in SPECIAL:
-        return ''
-    hint = SPECIAL['overview'][2] if key == 'overview' else MAPS[int(key[2:])][1]
-    return f'\n\n[打开原图]({base}maps/{key}.svg)　{hint}'
-
-
-def target(n, q):
-    return next(h for h, questions in topics(n) if q in questions)
-
-
-def links(key):
-    if key in SPECIAL:
-        qs = SPECIAL[key][3]
-    else:
-        n = int(key[2:])
-        qs = [(n, ids[0]) for _, ids in topics(n)]
-    heads = dict.fromkeys((n, target(n, q)) for n, q in qs)
-    concepts = ' · '.join(f'[{h}](knowledge/ch{n:02}.md#{h})' for n,h in heads)
-    quiz = ' · '.join(f'[{n}-{q}](空白自测卷.md#ch{n:02}-q{q})' for n,q in qs)
-    return f'回查　{concepts}\n\n自测　{quiz}'
-
-
-def guide_maps(n):
-    blocks = []
-    for key in keys(n):
-        name = '全书总览' if n == 0 else '本章思维导图'
-        if key in SPECIAL and n:
-            name = '专项图解 · ' + '、'.join(f'{i}-{q}' for i,q in SPECIAL[key][3]) + ' 题'
-        blocks.append(f'<details>\n<summary>查看{name}</summary>\n\n{image(key)}{recall(key)}\n\n'
-                      f'{links(key)}\n\n[在图册中复习]({ATLAS}#map-{key})\n\n</details>')
-    return '\n\n'.join(blocks)
-
-
-def knowledge_page(n):
-    """只维护专用标记内的图解。分章标题、题号和学习笔记原样保留。"""
-    name = f'ch{n:02}' if n else 'README'
-    path = REVIEW/'knowledge'/f'{name}.md'
-    text = re.sub(r'<!-- map:\w+ -->\n.*?\n<!-- /map -->\n\n', '', path.read_text(encoding='utf-8'), flags=re.S)
-    for key in keys(n):
-        if key in SPECIAL and n:
-            first = next(q for i,q in SPECIAL[key][3] if i==n)
-            header = '## ' + target(n,first) + '\n\n'
-            pos = text.index('\n\n', text.index(header)+len(header)) + 2
-        else:
-            pos = text.index('## ')
-        qs = SPECIAL[key][3] if key in SPECIAL else [(n, ids[0]) for _,ids in topics(n)]
-        quiz = ' · '.join(f'[{i}-{q}](../空白自测卷.md#ch{i:02}-q{q})' for i,q in qs)
-        block = (f'<!-- map:{key} -->\n{image(key, "../")}{recall(key, "../")}\n\n'
-                 f'[图册](../{ATLAS}#map-{key})　自测　{quiz}\n<!-- /map -->\n\n')
-        text = text[:pos] + block + text[pos:]
-    return path, text
-
-
-def atlas():
-    lines = ['# 软件安全技术 · 知识图册',
-             '[快捷入口](../复习快捷入口.md) · [讲义进度](期末复习讲义.md#复习进度) · [知识库](knowledge/README.md) · [考前速记](考前速记.md)',
-             '总览和 10 张章图从中心向左右展开。先读彩色主题，再看同色分支。点「打开原图」可横屏放大。每天用 10～15 分钟看图，遮住图回答下方的问题，再点题号自测。',
-             '## 导航', '[全书总览](#map-overview) · [第一天重点](#map-fault) · [第二天重点](#map-grades) · [第三天重点](#map-types)']
-    for day, nums in DAYS.items():
-        nav = ' · '.join(f'[第 {n} 章](#map-ch{n:02})' for n in nums)
-        lines.append(f'**{day}**　{nav}')
-    lines.append('**按需查阅**　[开发模型](#map-model) · [等保矩阵](#map-levels) · [两项授权原则](#map-roles) · [分析方法](#map-analysis)')
-    for n in [0, *MAPS]:
-        day = next((d for d, nums in DAYS.items() if nums[0] == n), None)
-        if day:
-            lines.append(f'## {day}')
-        for key in keys(n):
-            lines.extend([f'### {atlas_heading(key)} <a id="map-{key}"></a>', image(key)])
-            if key == 'overview':
-                lines.append('[知识库的四组跨章问题](knowledge/README.md#从一个问题串起几章)')
-            if key in SPECIAL:
-                lines.append(SPECIAL[key][2])
-                lines.append(links(key))
-            else:
-                lines.append(f'**遮图自测**　{MAPS[n][1]}')
-                rows = ['| 回查知识点 | 自测题号 |','| --- | --- |']
-                for h, ids in topics(n):
-                    quiz = ' · '.join(f'[{q}](空白自测卷.md#{key}-q{q})' for q in ids)
-                    rows.append(f'| [{h}](knowledge/{key}.md#{h}) | {quiz} |')
-                lines.append('\n'.join(rows))
-            lines.append(f'[回到导航](#导航) · [打开原图](maps/{key}.svg)')
-    return '\n\n'.join(lines)+'\n'

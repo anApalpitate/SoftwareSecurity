@@ -167,7 +167,8 @@ class MindMap:
 
 def chapter(n):
     question,hint,branches = MAPS[n]
-    topic = (REVIEW/'knowledge'/f'ch{n:02}.md').read_text(encoding='utf-8').splitlines()[0].split('　')[-1]
+    text = (REVIEW / f'ch{n:02}.md').read_text(encoding='utf-8')
+    topic = next(line for line in text.splitlines() if line.startswith('# ')).split('　')[-1]
     split = (len(branches)+1)//2
     m = MindMap(topic,question+' '+hint, 714 if split==3 else 546, width=1432)
     # 左侧从上到下，再到右侧。三分支章节让较长的末支独占一侧。
@@ -182,7 +183,7 @@ def chapter(n):
 
 
 def overview():
-    m = MindMap(SPECIAL['overview'][1], SPECIAL['overview'][2], 786, width=1510)
+    m = MindMap(*SPECIAL['overview'], 786, width=1510)
     routes=[
         (-1,205,['缺陷何时','影响安全？'],[(1,'保护目标','哪项属性受损？'),(2,'缺陷性质','是否有安全后果？'),
                                   (3,'容量边界','可用空间有多大？'),(8,'编码约束','怎样确保写入合规？')]),
@@ -199,7 +200,7 @@ def overview():
 
 
 def canvas(key,sub,palette):
-    _,title,hint,_ = SPECIAL[key]
+    title,hint = SPECIAL[key]
     return Sheet(sub,title,palette,hint)
 
 
