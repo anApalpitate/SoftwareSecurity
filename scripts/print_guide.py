@@ -13,7 +13,9 @@ OUT = ROOT / "output/pdf/软件安全技术-期末复习讲义.pdf"
 CSS = """
 @page { size: A4; margin:0 }
 * { box-sizing:border-box; -webkit-print-color-adjust:exact }
-body { margin:0; color:#1e3345; font-family:'PingFang SC',sans-serif }
+body { margin:0; color:#1e3345; font-family:'PingFang SC','Microsoft YaHei',sans-serif }
+code {font: .95em Consolas, monospace; color:#124d59; overflow-wrap:anywhere}
+td:has(code) {text-align:left; width:52%}
 article { height:296mm; padding:14mm 16mm 11mm; display:flex;flex-direction:column }
 article + article { break-before:page }
 header,footer { display:flex; align-items:center; justify-content:space-between;
@@ -40,7 +42,7 @@ td:first-child {font-weight:500; color:#224859; min-width:7em}
 .three td:first-child {width:21%}
 .four td:first-child {min-width:5em}
 .quick .three,.quick .four {table-layout:fixed}
-a {color:#09645f;text-decoration:underline;font-family:Arial,'PingFang SC',sans-serif}
+a {color:#09645f;text-decoration:underline;font-family:Arial,'PingFang SC','Microsoft YaHei',sans-serif}
 .point {padding-left:1em;text-indent:-1em}
 .plan section {padding:.9em 0}
 .plan h2 {font-size:1.18em}
@@ -56,7 +58,7 @@ def knowledge_targets():
     """速记页的知识点在讲义内指向该主题第一道题。"""
     targets = {}
     for path in (REVIEW / 'knowledge').glob('ch*.md'):
-        for section in re.split(r'^## ', path.read_text(), flags=re.M)[1:]:
+        for section in re.split(r'^## ', path.read_text(encoding='utf-8'), flags=re.M)[1:]:
             heading, body = section.split('\n', 1)
             first = re.search(r'answers/(ch\d+)\.md#(q\d+)', body)
             if first:
@@ -85,6 +87,9 @@ def pdf_link(match):
 
 
 def inline(s):
+    if '`' in s:
+        return ''.join(f'<code>{escape(part)}</code>' if i % 2 else inline(part)
+                       for i, part in enumerate(s.split('`')))
     s = escape(s)
     s = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', s)
     return re.sub(r'\[(.*?)\]\((.*?)\)', pdf_link, s)
@@ -92,7 +97,8 @@ def inline(s):
 
 def block(s):
     if s.startswith('|'):
-        rows = [line.strip('|').split('|') for line in s.splitlines()]
+        rows = [[c.replace(r'\|', '|') for c in re.split(r'(?<!\\)\|', line.strip('|'))]
+                for line in s.splitlines()]
         size = {2:'two', 3:'three', 4:'four'}[len(rows[0])]
         result = [f'<table class="{size}">']
         for j, row in enumerate(rows):
@@ -134,16 +140,16 @@ def sections(content, kind, chapter=''):
 
 
 def build():
-    plan=(REVIEW/'三天复习计划.md').read_text().split('\n\n',1)[1]
+    plan=(REVIEW/'三天复习计划.md').read_text(encoding='utf-8').split('\n\n',1)[1]
     pages=[('plan','学习安排','三天复习计划',sections(plan,'plan'),'空白自测卷　 /　第一天 1–4 页　第二天 5–7 页　第三天 8–10 页')]
     for path in [*sorted((REVIEW/'answers').glob('ch*.md')), REVIEW/'考前速记.md']:
         quick=path.name=='考前速记.md'
         kind='quick' if quick else 'answer'
-        head,*groups=re.split(r'^## ',path.read_text(),flags=re.M)
+        head,*groups=re.split(r'^## ',path.read_text(encoding='utf-8'),flags=re.M)
         label='考前速记' if quick else head.splitlines()[0][2:].split(' · ')[0]
         if not quick:
-            ids=[int(x) for x in re.findall(r'^### (\d+)\.',path.read_text(),re.M)]
-            original=(REVIEW/'chapters'/path.name).read_text()
+            ids=[int(x) for x in re.findall(r'^### (\d+)\.',path.read_text(encoding='utf-8'),re.M)]
+            original=(REVIEW/'chapters'/path.name).read_text(encoding='utf-8')
             if ids!=[int(x) for x in re.findall(r'^- \[[ xX]\] \*\*(\d+)\.',original,re.M)]:
                 raise ValueError(f'{path} 的题号与题单不一致')
         for i,g in enumerate(groups,1):

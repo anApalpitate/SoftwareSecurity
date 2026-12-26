@@ -15,7 +15,7 @@ BOOK = ROOT / 'source/软件安全技术 机械工业出版社.pdf'
 def check_maps(pages):
     images = drawings()
     for key, svg in images.items():
-        if (OUT / f'{key}.svg').read_text() != svg:
+        if (OUT / f'{key}.svg').read_text(encoding='utf-8') != svg:
             raise ValueError(f'{key} 图解过期，请运行 python3 scripts/draw_maps.py')
     guide = pages[REVIEW / GUIDE]
     atlas = pages[REVIEW / ATLAS]
@@ -44,7 +44,9 @@ def check_links():
                + re.findall(r'^## (.+)$', text, re.M) for path, text in pages.items()}
     link_count = topics = covered = 0
     for path, text in pages.items():
-        for label, href in re.findall(r'\[([^\]]+)\]\(([^)]+)\)', text):
+        # 正则表达式中的字符组和括号也可能写成 Markdown 链接的形状。
+        prose = re.sub(r'`[^`\n]*`', '', text)
+        for label, href in re.findall(r'\[([^\]]+)\]\(([^)]+)\)', prose):
             if href.startswith(('http://', 'https://')):
                 continue
             name, _, fragment = unquote(href).partition('#')

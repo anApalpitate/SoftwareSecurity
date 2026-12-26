@@ -1,17 +1,22 @@
-"""将各章 Markdown 概念题排成每章一页的 A4 自测卷。"""
+"""将各章 Markdown 复习题排成每章一页的 A4 自测卷。"""
 from html import escape
+import os
 from pathlib import Path
 import re
 import subprocess
 from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
-CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+CHROME = os.environ.get('CHROME') or next((str(path)
+    for root in ('ProgramFiles', 'ProgramFiles(x86)', 'LOCALAPPDATA') if root in os.environ
+    for app in ('Google/Chrome/Application/chrome.exe', 'Microsoft/Edge/Application/msedge.exe')
+    if (path := Path(os.environ[root]) / app).is_file()),
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
 OUTPUT = ROOT / 'output/pdf/软件安全技术-期末概念题.pdf'
 CSS = """
 @page { size: A4; margin: 0 }
 * { box-sizing: border-box }
-body { margin: 0; font: 11.5pt/1.58 'PingFang SC', sans-serif; color: #172b3c }
+body { margin: 0; font: 11.5pt/1.58 'PingFang SC', 'Microsoft YaHei', sans-serif; color: #172b3c }
 article { height: 296mm; padding: 16mm 18mm 13mm; display: flex; flex-direction: column }
 article + article { break-before: page }
 header, footer { display: flex; justify-content: space-between; color: #38606b;
@@ -33,6 +38,10 @@ footer { margin-top: 6mm; font-size: 9.5pt }
 .dense b { line-height: 1.57 }
 .dense i { margin-top: 1mm }
 .sparse p { padding-top: 4mm }
+table { border-collapse:collapse; font-size:9pt; color:#234752 }
+td,th { border:.5pt solid #a7c1c1; padding:.65mm 1.5mm; text-align:left }
+th:first-child { width:20% }
+th:nth-child(2) { width:49% }
 """
 
 
@@ -41,26 +50,40 @@ def chapter(path, page, total):
     title = escape(lines[0].removeprefix('# '))
     source = escape(lines[2].split(' · PDF')[0])
     questions = []
-    count = 0
+    ids = []
+    rows = []
     for line in lines[3:]:
         if line == '---':
             break
         if line.startswith('## '):
             heading, ref = escape(line[3:]).split('｜')
             questions.append(f'<h2>{heading}<small>§ {ref}</small></h2>')
+        elif line.startswith('|'):
+            rows.append([escape(c.strip()) for c in line.strip('|').split('|')])
         elif line.strip():
             match = re.fullmatch(r'- \[[ xX]\] \*\*(\d+)\.\*\* (.+)', line)
-            count += 1
-            if not match or int(match[1]) != count:
+            if not match:
                 raise ValueError(f'{path.name} 题号或格式错误 {line}')
+            ids.append(int(match[1]))
             # Markdown 题后的查阅链接不印在空白卷上。
             question = match[2].partition('　[知识点](')[0]
-            questions.append(f'<p><i></i><b>{count:02}</b><span>{escape(question)}</span></p>')
-    if f'第 1–{count} 题' not in source:
-        raise ValueError(f'{path.name} 标题与题量不符')
-    layout = 'dense' if count >= 12 else 'sparse' if count <= 7 else ''
+            questions.append(f'<p><i></i><b>{ids[-1]:02}</b><span>{escape(question)}</span></p>')
+    if rows:
+        questions.append('<table><tr><th>' + '</th><th>'.join(rows[0]) + '</th></tr>')
+        for row in rows[2:]:
+            questions.append('<tr><td>' + '</td><td>'.join(row) + '</td></tr>')
+        questions.append('</table>')
+    declared = source.split('第 ')[1].split(' 题')[0]
+    expected = []
+    for part in declared.split('、'):
+        ends = [int(x) for x in part.split('–')]
+        expected.extend(range(ends[0], ends[-1] + 1))
+    if ids != expected or ids != sorted(set(ids)):
+        raise ValueError(f'{path.name} 标题与题号不符')
+    count = len(ids)
+    layout = 'dense' if count >= 12 or rows else 'sparse' if count <= 7 else ''
     return f"""<article class="{layout}">
-    <header><span>软件安全技术　 /　期末概念题</span><span>自测日期　____ 月 ____ 日</span></header>
+    <header><span>软件安全技术　 /　期末自测卷</span><span>自测日期　____ 月 ____ 日</span></header>
     <h1>{title}</h1><aside>{source}</aside>
     <section>{''.join(questions)}</section>
     <footer><span>独立答出后勾选　　已掌握 ____ / {count} 题</span>
@@ -70,7 +93,7 @@ def chapter(path, page, total):
 def main():
     paths = sorted((ROOT / 'review/chapters').glob('ch*.md'))
     pages = [chapter(path, i, len(paths)) for i, path in enumerate(paths, 1)]
-    html = f'<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>软件安全技术 · 期末概念题</title><style>{CSS}</style><body>{"".join(pages)}</body></html>'
+    html = f'<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>软件安全技术 · 期末自测卷</title><style>{CSS}</style><body>{"".join(pages)}</body></html>'
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory() as tmp:
         src = Path(tmp) / 'review.html'

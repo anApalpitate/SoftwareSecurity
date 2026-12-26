@@ -41,18 +41,20 @@ def build():
         count = 0
         for n in numbers:
             ch = f'ch{n:02}'
-            source = (REVIEW / 'chapters' / f'{ch}.md').read_text()
+            source = (REVIEW / 'chapters' / f'{ch}.md').read_text(encoding='utf-8')
             heading = f'## {source.splitlines()[0][2:]} <a id="{ch}"></a>'
             guide.extend([heading, f'[本章知识点](knowledge/{ch}.md) · [本章自测]({TEST}#{ch}) · [目录](#目录)'])
             guide.append(guide_maps(n))
             test.extend([heading, f'[分章题单](chapters/{ch}.md) · [目录](#目录)'])
-            questions = re.findall(r'^- \[[ xX]\] \*\*(\d+)\.\*\* (.*?)　\[知识点\]', source, re.M)
-            answers = (REVIEW / 'answers' / f'{ch}.md').read_text()
+            questions = re.findall(
+                r'^- \[[ xX]\] \*\*(\d+)\.\*\* (.*?)　\[知识点\].*$'
+                r'(\n\n\|[^\n]*(?:\n\|[^\n]*)*)?', source, re.M)
+            answers = (REVIEW / 'answers' / f'{ch}.md').read_text(encoding='utf-8')
             parts = re.split(r'^### ', answers, flags=re.M)[1:]
             if not questions or len(parts) != len(questions):
                 raise ValueError(f'{ch} 题量与答案不一致')
             count += len(questions)
-            for (num, question), part in zip(questions, parts):
+            for (num, question, worksheet), part in zip(questions, parts):
                 head, links, text = part.split('\n\n', 2)
                 ref = head.split('｜', 1)[1].split(' <a ')[0].replace(' · ', ' · 书页 ')
                 if not head.startswith(f'{num}. ') or f'id="q{num}"' not in head:
@@ -62,12 +64,12 @@ def build():
                 links = re.sub(r'\]\((ch\d+)\.md#(q\d+)\)', r'](#\1-\2)', links)
                 text = re.split(r'^## ', text, flags=re.M)[0].strip()
                 mark = progress.get(key, ' ')
-                guide.extend([f'- [{mark}] <a id="{key}"></a>**{n}-{num}**　{question}',
+                guide.extend([f'- [{mark}] <a id="{key}"></a>**{n}-{num}**　{question}{worksheet}',
                               '<details>\n<summary>查看答案</summary>',
                               text,
                               f'{links} · [回到自测]({TEST}#{key}) · 教材 § {ref}',
                               '</details>'])
-                test.append(f'<a id="{key}"></a>**{num}.** {question}　[核对]({GUIDE}#{key})')
+                test.append(f'<a id="{key}"></a>**{num}.** {question}　[核对]({GUIDE}#{key}){worksheet}')
         end = f'**{day}到这里结束，共 {count} 题。**'
         guide.append(f'---\n\n{end} [开始今天的自测]({TEST}#ch{numbers[0]:02}) · [回到目录](#目录)')
         test.append(f'---\n\n{end} 重答漏点和卡住的题，再[回到目录](#目录)。')
@@ -80,6 +82,6 @@ def build():
 
 if __name__ == '__main__':
     for path, content in build().items():
-        if not path.exists() or path.read_text() != content:
+        if not path.exists() or path.read_text(encoding='utf-8') != content:
             path.write_text(content, encoding='utf-8')
         print(path.name)

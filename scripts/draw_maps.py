@@ -167,7 +167,7 @@ class MindMap:
 
 def chapter(n):
     question,hint,branches = MAPS[n]
-    topic = (REVIEW/'knowledge'/f'ch{n:02}.md').read_text().splitlines()[0].split('　')[-1]
+    topic = (REVIEW/'knowledge'/f'ch{n:02}.md').read_text(encoding='utf-8').splitlines()[0].split('　')[-1]
     split = (len(branches)+1)//2
     m = MindMap(topic,question+' '+hint, 714 if split==3 else 546, width=1432)
     # 左侧从上到下，再到右侧。三分支章节让较长的末支独占一侧。

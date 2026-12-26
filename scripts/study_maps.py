@@ -84,7 +84,7 @@ def keys(n):
 
 def atlas_heading(key):
     if key not in SPECIAL:
-        return (REVIEW/'knowledge'/f'{key}.md').read_text().splitlines()[0][2:]
+        return (REVIEW/'knowledge'/f'{key}.md').read_text(encoding='utf-8').splitlines()[0][2:]
     return {
         'overview':'导读 · 十章之间的联系',
         'fault':'今日重点 · 如何判断一个 Bug 是否危及安全？',
@@ -106,7 +106,7 @@ def label(key):
 def topics(n):
     """读取知识库中的小节和对应题号，避免另存一份索引。"""
     name = f'ch{n:02}'
-    content = (REVIEW/'knowledge'/f'{name}.md').read_text()
+    content = (REVIEW/'knowledge'/f'{name}.md').read_text(encoding='utf-8')
     refs = re.findall(r'^## (.+)\n\n(教材 § .+)$', content, re.M)
     if len(refs) != len(MAPS[n][2]):
         raise ValueError(f'{name} 章图分支与知识点数量不符')
@@ -156,7 +156,7 @@ def knowledge_page(n):
     """只维护专用标记内的图解。分章标题、题号和学习笔记原样保留。"""
     name = f'ch{n:02}' if n else 'README'
     path = REVIEW/'knowledge'/f'{name}.md'
-    text = re.sub(r'<!-- map:\w+ -->\n.*?\n<!-- /map -->\n\n', '', path.read_text(), flags=re.S)
+    text = re.sub(r'<!-- map:\w+ -->\n.*?\n<!-- /map -->\n\n', '', path.read_text(encoding='utf-8'), flags=re.S)
     for key in keys(n):
         if key in SPECIAL and n:
             first = next(q for i,q in SPECIAL[key][3] if i==n)
