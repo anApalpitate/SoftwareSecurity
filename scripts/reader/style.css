@@ -2,7 +2,7 @@
 :root{
   --ink:#17253e;--copy:#35425a;--muted:#637089;--line:#e3e8f0;--light:#f6f8fc;
   --blue:#2e54cf;--hover:#ecf1ff;--side:clamp(275px,23vw,326px);--top:66px;
-  --answer:#087357;--analysis:#7141b8;--note:#92590b;
+  --answer:#087357;--analysis:#7141b8;--note:#92590b;--favorite:#b33558;
   font:15px/1.65 "Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
   color:var(--ink);font-variant-numeric:tabular-nums
 }
@@ -125,7 +125,7 @@ details[open]>summary svg:last-child,button[aria-expanded="true"] svg{transform:
 .explain summary,.end summary{color:var(--accent)}
 .explain,.topic>.ref{margin-top:12px}
 .explain[open]>.copy,.end .copy,.topic>.ref .copy{border-left:3px solid var(--edge);margin:13px 0 10px 6px;padding:1px 0 1px 18px}
-.question{border:1px solid #dce3ef;border-radius:13px;margin-top:18px;padding:19px 22px 0;background:#fff;box-shadow:0 2px 5px #23365906}
+.question{position:relative;border:1px solid #dce3ef;border-radius:13px;margin-top:18px;padding:19px 22px 0;background:#fff;box-shadow:0 2px 5px #23365906}
 .question:has(.mark input:checked){border-color:#abdace;box-shadow:inset 3px 0 #39ad8a}
 .mark{float:right;font-size:13px;gap:6px;line-height:26px;color:var(--muted);margin-left:10px}
 .mark:has(input:checked){color:#157b63}
@@ -144,7 +144,12 @@ details[open]>summary svg:last-child,button[aria-expanded="true"] svg{transform:
 .actions .answer,.answer .resultName{color:var(--answer)}
 .actions .analysis,.analysis .resultName{color:var(--analysis)}
 .actions .ref{color:#5d6c88}
-.actions .writeNote{margin-left:auto}
+.actions .favorite{margin-left:auto;min-width:60px;gap:4px;color:var(--muted);font-size:13px}
+.actions .favorite svg,.savedIcon svg{width:16px;height:16px;transform:none}
+.actions .favorite[aria-pressed=true],.actions .favorite:hover,#favorites svg,.savedIcon,.savedEntry svg:first-child{color:var(--favorite)}
+.favorite[aria-pressed=true] svg,.savedIcon svg,.savedEntry svg:first-child{fill:currentColor}
+.savedIcon{display:flex;flex:none}
+.savedIcon svg{width:14px;height:14px}
 .actions button:hover{text-decoration:underline}
 .result{border-top:1px solid var(--line);padding:14px 0 18px;font-size:15px;clear:both}
 .resultName{display:block;color:var(--blue);font-size:13px;margin-bottom:4px}
@@ -210,6 +215,15 @@ legend{font-weight:600}
 .zoom.full{cursor:zoom-out;width:170%}
 .zoom.full img{max-height:none}
 #noteCount:not(:empty){background:#ffefc8;color:var(--note);padding:0 6px;border-radius:6px;font-size:12px}
+.noteDot{display:inline-block;flex:none;width:9px;height:9px;border-radius:50%;background:#edab14;box-shadow:0 0 0 3px #fff2cb,inset 0 0 0 1px #d99406}
+.question>.noteDot{position:absolute;right:8px;top:8px}
+nav .noteDot{width:7px;height:7px;box-shadow:0 0 0 2px #ffedb4,inset 0 0 0 1px #d99406}
+#favoriteCount:not(:empty){background:#ffebf0;color:var(--favorite);padding:0 6px;border-radius:6px;font-size:12px}
+.savedTools{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted)}
+#reviewSaved{padding:8px 14px;background:var(--favorite);color:white;font-weight:600}
+.savedEntry{width:100%;min-height:44px;gap:10px;padding:8px 10px;font-size:14px;text-align:left}
+.savedEntry svg:last-child{margin-left:auto;color:var(--muted);width:15px}
+.savedEntry:hover{background:#fff3f6}
 #notebook svg,.writeNote svg{color:var(--note)}
 #notebook.hasError::after{content:"未保存";color:#a33327;font-size:12px}
 .topicTools{position:relative;min-height:24px;margin-top:12px}
@@ -237,7 +251,8 @@ legend{font-weight:600}
   .hero{padding-right:128px}
   .hero>svg{width:125px;right:4px}
   h1{font-size:28px}
-  .tools{padding:0 15px;gap:6px}
+  .tools{padding:0 15px;gap:6px;min-width:0}
+  #scope{min-width:0}
   .tools button{padding:0 8px}
   #scopeName{overflow:hidden;max-width:17vw;text-overflow:ellipsis;white-space:nowrap}
   .tools button{white-space:nowrap}
@@ -254,9 +269,9 @@ legend{font-weight:600}
   #toggle svg{width:22px;height:22px}
   #scope{flex:1;min-width:0;font-size:14px;gap:4px;justify-content:flex-start}
   #scopeName{max-width:100%;min-width:0}
-  #notebook,#filter,#settings{position:relative;border:0;flex-direction:column;line-height:1.15;font-size:11px;gap:3px}
-  #notebook svg,#filter svg,#settings svg{width:19px;height:19px}
-  #badge:not(:empty),#noteCount:not(:empty){position:absolute;top:-2px;right:-2px;font-size:10px;line-height:15px;min-width:15px;border-radius:12px;padding:0 3px}
+  #favorites,#notebook,#filter,#settings{position:relative;border:0;flex-direction:column;line-height:1.15;font-size:11px;gap:3px}
+  #favorites svg,#notebook svg,#filter svg,#settings svg{width:19px;height:19px}
+  #badge:not(:empty),#noteCount:not(:empty),#favoriteCount:not(:empty){position:absolute;top:-2px;right:-2px;font-size:10px;line-height:15px;min-width:15px;border-radius:12px;padding:0 3px}
   #badge:not(:empty){background:var(--blue);color:#fff}
   #notebook.hasError::after{position:absolute;top:0;background:white}
   #scrim{position:fixed;inset:var(--top) 0 0;z-index:1;background:#13274b55;border-radius:0;touch-action:none}
@@ -320,7 +335,7 @@ legend{font-weight:600}
   .meta span{gap:4px}
   .meta svg{width:14px}
   .prompt>summary{position:relative;max-width:100%;width:100%;padding-right:0;row-gap:10px}
-  .question{position:relative}
+  .question>.noteDot{top:-3px;right:8px}
   .mark{position:absolute;top:4px;right:14px;margin:0;z-index:1}
   .prompt>summary strong{order:1;width:100%;font-size:16px;line-height:1.5;padding-right:18px}
   .prompt>summary>svg:last-child{position:absolute;right:0;bottom:4px}
@@ -332,10 +347,20 @@ legend{font-weight:600}
   .settingsPanel .buttons .primary{grid-column:1/-1;width:100%}
   .settingsPanel .buttons button{padding-inline:4px}
 }
-@media(max-width:380px){
-  #paper{padding-inline:12px}
+@media(max-width:410px){
   .actions{column-gap:8px}
   .actions button{gap:2px}
+}
+@media(max-width:380px){
+  #paper{padding-inline:12px}
   .prompt>summary,.short{column-gap:4px}
   .row label{padding-inline:6px}
+  .actions .favorite{min-width:40px}
+  .actions .favorite span{display:none}
+  .actions .favorite svg{width:19px;height:19px}
+}
+@media(max-width:350px){
+  .actions:has(.analysis) .writeNote{min-width:40px}
+  .actions:has(.analysis) .writeNote span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .actions:has(.analysis) .writeNote svg{width:18px;height:18px}
 }

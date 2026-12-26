@@ -10,6 +10,8 @@ const keys = chapters.map(c => c.id);
 const storeKey = 'software-security.reader.v1';
 // 笔记独立存储，滚动保存阅读进度时不会重写笔记。
 const noteKey=id=>storeKey+'.note.'+id;
+const favoritePrefix=storeKey+'.favorite.';
+const favorites=new Set();
 const noteItems=c=>c.topics.flatMap(t=>[t,...t.questions]);
 const notes=new Map(), unsaved=new Set();
 for(const {id} of chapters.flatMap(noteItems)){
@@ -28,13 +30,14 @@ const reader = $('reader'), paper = $('paper'), nav = $('toc'), panel = $('panel
 // 手机目录是临时抽屉，独立于电脑端已保存的收起状态。
 const compact = matchMedia('(max-width:800px), (max-width:960px) and (pointer:coarse)');
 let drawerOpen = false;
-let state = {ids:[keys[0]], status:'all', source:'all', marks:{}, prefs:{}, places:{}, collapsed:false};
+let state = {ids:[keys[0]], status:'all', source:'all', collection:'all', marks:{}, prefs:{}, places:{}, collapsed:false};
 function storageWarning(){
   $('notice').hidden=false;
-  $('notice').textContent='当前浏览器无法保存进度，关闭页面前请留意。';
+  $('notice').textContent='当前浏览器无法保存进度或收藏，关闭页面前请留意。';
 }
 try {
   Object.assign(state, JSON.parse(localStorage.getItem(storeKey) || '{}'));
+  for(const q of bank) if(localStorage.getItem(favoritePrefix+q.id)==='1') favorites.add(q.id);
 } catch { storageWarning(); }
 function save(){
   try { localStorage.setItem(storeKey, JSON.stringify(state)); }
@@ -43,9 +46,13 @@ function save(){
 function scope(){ return chapters.filter(c => state.ids.includes(c.id)); }
 function preferenceKey(){ return state.ids.length === 1 ? state.ids[0] : 'multi'; }
 function options(){ return {...defaults, ...state.prefs[preferenceKey()]}; }
-function filtered(){ return state.source !== 'all' || state.status !== 'all'; }
+function filtered(){ return state.source !== 'all' || state.status !== 'all' || state.collection==='saved'; }
+function clearFilters(){
+  state.status=state.source=state.collection='all';
+}
 function matches(q){
   const s = state.source;
+  if(state.collection==='saved' && !favorites.has(q.id)) return false;
   return (state.status === 'all' || Boolean(state.marks[q.id]) === (state.status === 'done')) &&
     (s === 'all' || (s === 'extra' ? q.extra : s === 'exam' ? q.years.length : q.years.includes('20'+s.slice(-2))));
 }
@@ -74,18 +81,26 @@ function noteButton(id){
 function noteBox(id){
   return `<div class="noteBox" id="note-${id}" hidden></div>`;
 }
+function noteDot(id){
+  return `<span class="noteDot" data-noted="${id}" role="img" aria-label="有笔记" title="有笔记" ${notes.has(id)?'':'hidden'}></span>`;
+}
 function question(q){
   const fields=['answer','analysis','ref'].filter(k=>q[k]&&!hidden(k));
   const actions=fields.map(k=>`<button class="${k}" data-show="${k}" aria-controls="${q.id}-${k}" aria-expanded="${opened(k)}">${types[k]}${icon('down')}</button>`).join('');
   const bodies=fields.map(k=>`<div class="copy result ${k}" id="${q.id}-${k}" ${opened(k)?'':'hidden'}><b class="resultName">${types[k]}</b>${q[k]}</div>`).join('');
   return `<section id="${q.id}" class="question" data-point>
+    ${noteDot(q.id)}
     <label class="mark"><input type="checkbox" data-mark="${q.id}" ${state.marks[q.id]?'checked':''} aria-label="${q.num} 已掌握">已掌握</label>
     ${fragment(q.id+'-prompt',`<span class="number">${q.num}</span><strong>${esc(q.name)}</strong>${tags(q)}`,'prompt',q.prompt)}
     ${hidden('prompt')?`<div class="short"><span class="number">${q.num}</span>${tags(q)}</div>`:''}
-    <div class="actions">${actions}${noteButton(q.id)}</div>${noteBox(q.id)}${bodies}</section>`;
+    <div class="actions">${actions}
+      <button class="favorite" data-favorite="${q.id}" aria-label="收藏习题 ${q.num}" aria-pressed="${favorites.has(q.id)}">
+        ${icon('bookmark')}<span>${favorites.has(q.id)?'已收藏':'收藏'}</span>
+      </button>
+      ${noteButton(q.id)}</div>${noteBox(q.id)}${bodies}</section>`;
 }
 function topic(t){
-  const title=`<span class="knum">${t.num}</span>${esc(t.name)}`;
+  const title=`<span class="knum">${t.num}</span>${esc(t.name)}${noteDot(t.id)}`;
   return `<section id="${t.id}" class="topic" data-point>
     ${hidden('core')?`<h2>${title}</h2>`:fragment(t.id+'-core',title,'core',t.core)}
     ${chart(t.map)}
@@ -122,10 +137,12 @@ function chapter(c){
 function toc(c){
   return `<div class="tocGroup" data-chapter="${c.id}">${state.ids.length>1?`<button class="navChapter" data-jump="${c.id}">第 ${c.n} 章　${esc(c.name)}</button>`:''}
     ${c.topics.map(t=>`<div class="navTopic">
-      <button class="topicLink" data-jump="${t.id}"><span>${t.num}</span>${esc(t.name)}</button>
+      <button class="topicLink" data-jump="${t.id}"><span>${t.num}</span>${esc(t.name)}${noteDot(t.id)}</button>
       ${t.questions.map(q=>`<button class="qLink" data-jump="${q.id}" data-years="${q.years.join(' ')}" title="${esc(q.name)}">
         <span class="dot">${icon('check')}</span><span class="qNo">${q.num}</span>
         <span class="qName">${hidden('prompt')?'习题':esc(q.name)}</span>
+        ${noteDot(q.id)}
+        <span class="savedIcon" aria-label="已收藏" ${favorites.has(q.id)?'':'hidden'}>${icon('bookmark')}</span>
         ${q.years.length?icon('star'):q.extra?'<span class="plus">+</span>':''}</button>`).join('')}
       </div>`).join('')}
     ${!hidden('recap')?`<button class="navRecap" data-jump="${c.id}-recap">${icon('layers')} 本章速记</button>`:''}</div>`;
@@ -216,7 +233,7 @@ function draw(point=null, refresh=true){
     state.ids.length===keys.length?'全部章节':`自选 ${state.ids.length} 章`;
   $('badge').textContent=filtered()?String(num):'';
   $('filter').classList.toggle('selected',filtered());
-  const hint=[state.status!=='all'?states[state.status]:'',state.source!=='all'?sources[state.source]:''].filter(Boolean);
+  const hint=[state.collection==='saved'?'我的收藏':'',state.status!=='all'?states[state.status]:'',state.source!=='all'?sources[state.source]:''].filter(Boolean);
   const bar=filtered()?`<div class="filterBar"><b>${hint.join(' · ')}　${num} 题</b>
     <button data-refresh>重新筛选</button><button data-reset>清除筛选</button></div>`:'';
   paper.innerHTML=bar+(num?visible.map(chapter).join(''):`<div class="empty"><h2>没有符合条件的习题</h2><p>试试其他题目来源，或清除筛选查看完整章节。</p></div>`);
@@ -224,6 +241,7 @@ function draw(point=null, refresh=true){
   nav.innerHTML=visible.map(toc).join('');
   active='';
   anchors=all('[data-point]', paper);
+  updateFavoriteCount();
   updateNoteCount();
   updateProgress();
   sidebar();
@@ -279,6 +297,7 @@ function toggleNote(id,open=$('note-'+id).hidden){
         unsaved.delete(id);
       } catch { unsaved.add(id); }
       btn.classList.toggle('hasNote',notes.has(id));
+      for(const dot of all(`[data-noted="${id}"]`)) dot.hidden=!notes.has(id);
       btn.querySelector('span').textContent=notes.has(id)?'查看笔记':'写笔记';
       box.querySelector('[role=status]').textContent=noteStatus(id);
       updateNoteCount();
@@ -325,16 +344,56 @@ function exportNotes(){
   link.click();
   setTimeout(()=>URL.revokeObjectURL(url),30000);
 }
-function findNote(id){
+function goToItem(id){
   panel.close();
   if(!$(id)){
     remember();
     if(!state.ids.includes(id.split('-')[0])) state.ids=[id.split('-')[0]];
-    state.source=state.status='all';
+    clearFilters();
     draw();
   }
   jump(id);
-  toggleNote(id,true);
+}
+function updateFavoriteCount(){
+  $('favoriteCount').textContent=favorites.size || '';
+  $('favorites').setAttribute('aria-label','我的收藏，'+favorites.size+' 题');
+}
+function setFavorite(id,on){
+  if(on) favorites.add(id);
+  else favorites.delete(id);
+  // 只更新当前标记，不重排筛选结果，也不收起已展开的答案或笔记。
+  const button=$(id)?.querySelector('[data-favorite]');
+  if(button){
+    button.setAttribute('aria-pressed',String(on));
+    button.querySelector('span').textContent=on?'已收藏':'收藏';
+    nav.querySelector(`[data-jump="${id}"] .savedIcon`).hidden=!on;
+  }
+  updateFavoriteCount();
+}
+function toggleFavorite(id){
+  const on=!favorites.has(id);
+  setFavorite(id,on);
+  try {
+    if(on) localStorage.setItem(favoritePrefix+id,'1');
+    else localStorage.removeItem(favoritePrefix+id);
+  } catch { storageWarning(); }
+}
+window.addEventListener('storage',e=>{
+  if(!e.key?.startsWith(favoritePrefix)) return;
+  const id=e.key.slice(favoritePrefix.length);
+  if(bank.some(q=>q.id===id)) setFavorite(id,e.newValue==='1');
+});
+function showFavorites(){
+  const groups=chapters.map(c=>{
+    const rows=questions(c).filter(q=>favorites.has(q.id));
+    if(!rows.length) return '';
+    return `<h3>第 ${c.n} 章　${esc(c.name)}</h3>`+rows.map(q=>
+      `<button class="savedEntry" data-go="${q.id}">${icon('bookmark')}
+        <span>${q.num}　${esc(q.name)}</span>${icon('arrow')}</button>`).join('');
+  }).join('');
+  dialog('notesPanel','我的收藏',groups?
+    `<div class="savedTools">全书共 ${favorites.size} 题<button id="reviewSaved">复习全部收藏</button></div>${groups}`:
+    '<p class="hint">点击习题下方的「收藏」标记重点题。所有章节的收藏都会出现在这里。</p>');
 }
 function chooseScope(){
   dialog('choose','复习范围',
@@ -351,6 +410,7 @@ function radios(name,labels){
 }
 function chooseFilter(){
   dialog('filterPanel','筛选习题',`<form id="filterForm">
+    <fieldset><legend>收藏</legend>${radios('collection',{all:'不限',saved:'只看收藏'})}</fieldset>
     <fieldset><legend>掌握情况</legend>${radios('status',states)}</fieldset>
     <fieldset><legend>题目来源</legend>${radios('source',sources)}</fieldset>
     ${footer('<button type="button" data-reset>清除筛选</button><button class="primary">应用筛选</button>')}</form>`);
@@ -368,7 +428,7 @@ function zoom(key){
   dialog('imagePanel',image?.alt || '全书总览',`<button class="zoom" title="点击切换原始大小"><img alt="图解" src="${images[key]}"></button>`);
 }
 function resetFilter(){
-  state.status=state.source='all';
+  clearFilters();
   panel.close();
   draw(position());
 }
@@ -409,7 +469,19 @@ panel.addEventListener('click',e=>{
     return;
   }
   if(btn.id==='close') panel.close();
-  else if(btn.dataset.find) findNote(btn.dataset.find);
+  else if(btn.dataset.find){
+    goToItem(btn.dataset.find);
+    toggleNote(btn.dataset.find,true);
+  }
+  else if(btn.dataset.go) goToItem(btn.dataset.go);
+  else if(btn.id==='reviewSaved'){
+    remember();
+    clearFilters();
+    state.collection='saved';
+    state.ids=[...keys];
+    panel.close();
+    draw();
+  }
   else if(btn.id==='exportNotes') exportNotes();
   else if(btn.classList.contains('zoom')) btn.classList.toggle('full');
   else if(btn.hasAttribute('data-all')) setScope([...keys]);
@@ -437,6 +509,7 @@ panel.addEventListener('change',e=>{
   if(e.target.form?.id==='displayForm') resetKinds.add(e.target.name);
 });
 $('scope').onclick=chooseScope;
+$('favorites').onclick=showFavorites;
 $('notebook').onclick=showNotebook;
 $('filter').onclick=chooseFilter;
 $('settings').onclick=settings;
@@ -493,7 +566,8 @@ paper.addEventListener('click',e=>{
   }
   const btn=e.target.closest('button');
   if(!btn) return;
-  if(btn.dataset.note) toggleNote(btn.dataset.note);
+  if(btn.dataset.favorite) toggleFavorite(btn.dataset.favorite);
+  else if(btn.dataset.note) toggleNote(btn.dataset.note);
   else if(btn.dataset.noteClose) toggleNote(btn.dataset.noteClose,false);
   else if(btn.dataset.show){
     const body=$(btn.getAttribute('aria-controls'));
@@ -524,8 +598,8 @@ function openRoute(){
   if(panel.open) panel.close();
   closeDrawer();
   state.ids=routes[key].ids;
+  clearFilters();
   state.source=routes[key].source;
-  state.status='all';
   history.replaceState(null,'',location.href.split('#')[0]);
   draw();
   return true;
